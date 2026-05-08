@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="card">
+    <view class="form-item">
+      <text class="label">对话标题</text>
+      <input type="text" placeholder="给这段对话起个名字" value="{{title}}" bindinput="onTitleInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">AI平台</text>
+      <picker mode="selector" range="{{platforms}}" value="{{platformIndex}}" bindchange="onPlatformChange">
+        <view class="picker">{{platforms[platformIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">对话内容</text>
+      <textarea
+        placeholder="请粘贴AI对话记录&#10;格式示例：&#10;用户: 你好，请帮我写一段Python代码&#10;AI: 当然可以，以下是Python代码..."
+        value="{{content}}"
+        bindinput="onContentInput"
+        maxlength="10000"
+        show-count
+      />
+    </view>
+
+    <view class="tips">
+      <text class="text-muted">提示：请确保对话内容真实有效，上传后将自动进行敏感信息脱敏处理。</text>
+    </view>
+
+    <button class="btn-primary mt-24" bindtap="submit">提交并估值</button>
+  </view>
+</view>

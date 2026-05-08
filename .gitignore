@@ -1,0 +1,30 @@
+# Java
+/backend/target/
+/backend/*.class
+/backend/*.jar
+/backend/*.war
+/backend/*.ear
+
+# IDE
+/backend/.idea/
+/backend/*.iml
+/backend/.vscode/
+/backend/.settings/
+/backend/.project
+/backend/.classpath
+
+# Logs
+/backend/*.log
+/backend/logs/
+
+# Mini Program
+/miniprogram/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.swp
+*.swo
+*~

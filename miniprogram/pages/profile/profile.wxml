@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="user-header">
+    <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill" />
+    <view class="user-info" wx:if="{{userInfo}}">
+      <text class="nickname">{{userInfo.nickname}}</text>
+      <text class="user-id text-muted">ID: {{userInfo.id}}</text>
+    </view>
+    <view class="user-info" wx:else>
+      <button class="login-btn" bindtap="doLogin">点击登录</button>
+    </view>
+  </view>
+
+  <view class="stats-bar" wx:if="{{userInfo}}">
+    <view class="stat-item">
+      <text class="stat-value text-primary">¥{{userInfo.walletBalance}}</text>
+      <text class="stat-label">钱包余额</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">¥{{userInfo.totalIncome}}</text>
+      <text class="stat-label">累计收入</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{userInfo.totalUploads}}</text>
+      <text class="stat-label">上传数</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{userInfo.totalSales}}</text>
+      <text class="stat-label">售出数</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{userInfo}}">
+    <view class="menu-item" bindtap="goUpload">
+      <text>我的上传</text>
+      <text class="arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goValuations">
+      <text>估值记录</text>
+      <text class="arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goWallet">
+      <text>钱包明细</text>
+      <text class="arrow">></text>
+    </view>
+  </view>
+
+  <view class="card test-section" wx:if="{{!userInfo}}">
+    <text class="text-muted">开发测试</text>
+    <button class="btn-primary mt-16" bindtap="testLogin">测试登录（模拟数据）</button>
+  </view>
+</view>

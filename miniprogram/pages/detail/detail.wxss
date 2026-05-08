@@ -1,0 +1,135 @@
+.info-card {
+  padding: 32rpx;
+}
+
+.info-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.info-meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  background: #f0f5ff;
+  color: #1677ff;
+  border-radius: 8rpx;
+}
+
+.tag.status {
+  background: #f6ffed;
+  color: #52c41a;
+}
+
+.date {
+  font-size: 24rpx;
+}
+
+.valuation-card {
+  padding: 24rpx;
+}
+
+.val-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.val-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.val-price {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.val-scores {
+  display: flex;
+  justify-content: space-around;
+}
+
+.val-score-item {
+  text-align: center;
+}
+
+.score-num {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1677ff;
+  margin-bottom: 8rpx;
+}
+
+.score-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.chat-card {
+  padding: 24rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 24rpx;
+}
+
+.round-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.round {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.role-badge {
+  align-self: flex-start;
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  font-weight: 500;
+}
+
+.role-badge.user {
+  background: #e6f7ff;
+  color: #1677ff;
+}
+
+.role-badge.assistant {
+  background: #f6ffed;
+  color: #52c41a;
+}
+
+.round .content {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.8;
+  background: #f9f9f9;
+  padding: 16rpx;
+  border-radius: 12rpx;
+}
+
+.empty {
+  text-align: center;
+  padding: 120rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

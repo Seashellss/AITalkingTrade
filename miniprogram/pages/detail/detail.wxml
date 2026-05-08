@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="card info-card" wx:if="{{conversation}}">
+    <view class="info-title">{{conversation.title}}</view>
+    <view class="info-meta">
+      <text class="tag">{{conversation.aiPlatform || '通用'}}</text>
+      <text class="tag status">{{conversation.statusDesc}}</text>
+      <text class="date text-muted">{{formatDate(conversation.createdAt)}}</text>
+    </view>
+  </view>
+
+  <view class="card valuation-card" wx:if="{{conversation.valuation}}">
+    <view class="val-header">
+      <text class="val-title">AI估值报告</text>
+      <text class="val-price text-primary">¥{{conversation.valuation.estimatedPrice}}</text>
+    </view>
+    <view class="val-scores">
+      <view class="val-score-item">
+        <text class="score-num">{{conversation.valuation.totalScore}}</text>
+        <text class="score-label">综合分</text>
+      </view>
+      <view class="val-score-item">
+        <text class="score-num">{{conversation.valuation.infoDensityScore}}</text>
+        <text class="score-label">信息密度</text>
+      </view>
+      <view class="val-score-item">
+        <text class="score-num">{{conversation.valuation.logicScore}}</text>
+        <text class="score-label">逻辑性</text>
+      </view>
+      <view class="val-score-item">
+        <text class="score-num">{{conversation.valuation.professionalScore}}</text>
+        <text class="score-label">专业度</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card chat-card" wx:if="{{conversation && conversation.rounds}}">
+    <view class="section-title">对话内容</view>
+    <view class="round-list">
+      <view class="round {{item.role}}" wx:for="{{conversation.rounds}}" wx:key="roundNo">
+        <view class="role-badge {{item.role}}">{{item.role === 'user' ? '用户' : 'AI'}}</view>
+        <view class="content">{{item.content}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!conversation}}">
+    <text>加载中...</text>
+  </view>
+</view>

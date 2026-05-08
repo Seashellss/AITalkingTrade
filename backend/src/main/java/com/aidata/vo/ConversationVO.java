@@ -1,0 +1,28 @@
+package com.aidata.vo;
+
+import lombok.Data;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Data
+public class ConversationVO {
+    private Long id;
+    private String title;
+    private String aiPlatform;
+    private Integer uploadType;
+    private String uploadTypeDesc;
+    private Integer status;
+    private String statusDesc;
+    private Integer isDesensitized;
+    private LocalDateTime createdAt;
+    private List<RoundVO> rounds;
+    private ValuationResultVO valuation;
+
+    @Data
+    public static class RoundVO {
+        private Integer roundNo;
+        private String role;
+        private String content;
+    }
+}

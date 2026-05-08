@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="card price-card" wx:if="{{valuation}}">
+    <view class="price-label">预估可售价格</view>
+    <view class="price-value text-primary">¥{{valuation.estimatedPrice}}</view>
+    <view class="price-desc">综合质量评分 {{valuation.totalScore}} 分</view>
+  </view>
+
+  <view class="card" wx:if="{{valuation}}">
+    <view class="section-title">五维质量评估</view>
+    <view class="dimension" wx:for="{{dimensions}}" wx:key="name">
+      <view class="dim-header">
+        <text class="dim-name">{{item.label}}</text>
+        <text class="dim-score">{{item.score}}分</text>
+      </view>
+      <view class="progress-bg">
+        <view class="progress-fill" style="width: {{item.score}}%; background: {{item.color}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card summary-card" wx:if="{{valuation && valuation.evaluationSummary}}">
+    <view class="section-title">AI评价</view>
+    <text class="summary">{{valuation.evaluationSummary}}</text>
+  </view>
+
+  <view class="card action-card" wx:if="{{valuation && valuation.status === 0}}">
+    <button class="btn-primary" bindtap="confirmSale">确认出售</button>
+    <button class="btn-secondary mt-16" bindtap="rejectSale">暂不出售</button>
+  </view>
+
+  <view class="card" wx:if="{{!valuation && !loading}}">
+    <view class="empty">
+      <text>估值记录不存在</text>
+    </view>
+  </view>
+</view>
