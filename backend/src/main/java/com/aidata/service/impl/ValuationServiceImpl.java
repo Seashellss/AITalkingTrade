@@ -15,6 +15,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 import java.math.BigDecimal;
 import java.util.Map;
@@ -39,8 +40,16 @@ public class ValuationServiceImpl implements ValuationService {
             throw new RuntimeException("对话不存在");
         }
 
-        String content = conversation.getOriginalContent();
-        Map<String, Object> aiResult = aiValuationUtil.evaluate(content);
+        ValuationResult existing = valuationResultMapper.selectByConversationId(conversationId);
+        if (existing != null) {
+            if (ConversationStatus.PENDING_VALUATION.getCode().equals(conversation.getStatus())) {
+                conversation.setStatus(ConversationStatus.VALUATED.getCode());
+                conversationMapper.updateById(conversation);
+            }
+            return convertToVO(existing);
+        }
+
+        Map<String, Object> aiResult = aiValuationUtil.evaluate(conversation.getOriginalContent());
 
         ValuationResult result = new ValuationResult();
         result.setConversationId(conversationId);
@@ -65,9 +74,6 @@ public class ValuationServiceImpl implements ValuationService {
     @Override
     public ValuationResultVO getValuationResult(Long conversationId) {
         ValuationResult result = valuationResultMapper.selectByConversationId(conversationId);
-        if (result == null) {
-            return null;
-        }
         return convertToVO(result);
     }
 
@@ -79,35 +85,46 @@ public class ValuationServiceImpl implements ValuationService {
             throw new RuntimeException("估值记录不存在");
         }
 
-        if (dto.getAccepted()) {
+        Conversation conversation = conversationMapper.selectById(dto.getConversationId());
+        if (conversation == null || !conversation.getUserId().equals(userId)) {
+            throw new RuntimeException("对话不存在");
+        }
+
+        if (Boolean.TRUE.equals(dto.getAccepted())) {
             result.setStatus(ValuationStatus.ACCEPTED.getCode());
-            Conversation conversation = conversationMapper.selectById(dto.getConversationId());
             conversation.setStatus(ConversationStatus.ON_SALE.getCode());
             conversation.setIsDesensitized(1);
-            conversationMapper.updateById(conversation);
         } else {
             result.setStatus(ValuationStatus.REJECTED.getCode());
+            conversation.setStatus(ConversationStatus.VALUATED.getCode());
         }
+
         valuationResultMapper.updateById(result);
+        conversationMapper.updateById(conversation);
     }
 
     private ValuationResultVO convertToVO(ValuationResult result) {
+        if (result == null) {
+            return null;
+        }
+
         ValuationResultVO vo = new ValuationResultVO();
         BeanUtils.copyProperties(result, vo);
 
         ValuationStatus status = ValuationStatus.PENDING;
-        for (ValuationStatus s : ValuationStatus.values()) {
-            if (s.getCode().equals(result.getStatus())) {
-                status = s;
+        for (ValuationStatus valuationStatus : ValuationStatus.values()) {
+            if (valuationStatus.getCode().equals(result.getStatus())) {
+                status = valuationStatus;
                 break;
             }
         }
         vo.setStatusDesc(status.getDesc());
 
-        if (result.getValuationDetail() != null) {
-            Map<String, Object> detail = JSON.parseObject(result.getValuationDetail());
+        if (StringUtils.hasText(result.getValuationDetail())) {
+            Map<String, Object> detail = JSON.parseObject(result.getValuationDetail(), Map.class);
             vo.setEvaluationSummary((String) detail.get("evaluationSummary"));
         }
+
         return vo;
     }
 }

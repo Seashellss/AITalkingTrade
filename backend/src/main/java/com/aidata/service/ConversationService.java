@@ -12,4 +12,8 @@ public interface ConversationService {
     List<ConversationVO> getConversationList(Long userId);
 
     ConversationVO getConversationDetail(Long userId, Long conversationId);
+
+    List<ConversationVO> getMarketList();
+
+    ConversationVO getMarketDetail(Long conversationId);
 }

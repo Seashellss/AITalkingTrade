@@ -8,7 +8,7 @@
     </view>
   </view>
 
-  <view class="card valuation-card" wx:if="{{conversation.valuation}}">
+  <view class="card valuation-card" wx:if="{{conversation && conversation.valuation}}">
     <view class="val-header">
       <text class="val-title">AI估值报告</text>
       <text class="val-price text-primary">¥{{conversation.valuation.estimatedPrice}}</text>
@@ -33,14 +33,31 @@
     </view>
   </view>
 
-  <view class="card chat-card" wx:if="{{conversation && conversation.rounds}}">
-    <view class="section-title">对话内容</view>
+  <view class="card" wx:if="{{conversation && conversation.valuation && conversation.valuation.evaluationSummary}}">
+    <view class="section-title">AI评价</view>
+    <text class="content-block">{{conversation.valuation.evaluationSummary}}</text>
+  </view>
+
+  <view class="card preview-card" wx:if="{{conversation && conversation.desensitizedContent}}">
+    <view class="section-title">{{scene === 'market' ? '脱敏内容预览' : '脱敏结果预览'}}</view>
+    <text class="preview-note" wx:if="{{scene === 'market'}}">市场详情只展示脱敏后的可公开内容。</text>
+    <text class="preview-note" wx:else>这里展示的是系统生成的脱敏文本，方便你检查上架内容。</text>
+    <text class="content-block">{{conversation.desensitizedContent}}</text>
+  </view>
+
+  <view class="card chat-card" wx:if="{{scene === 'mine' && conversation && conversation.rounds && conversation.rounds.length}}">
+    <view class="section-title">原始对话</view>
     <view class="round-list">
       <view class="round {{item.role}}" wx:for="{{conversation.rounds}}" wx:key="roundNo">
         <view class="role-badge {{item.role}}">{{item.role === 'user' ? '用户' : 'AI'}}</view>
         <view class="content">{{item.content}}</view>
       </view>
     </view>
+  </view>
+
+  <view class="card chat-card" wx:if="{{scene === 'mine' && conversation && (!conversation.rounds || !conversation.rounds.length) && conversation.originalContent}}">
+    <view class="section-title">原始对话</view>
+    <text class="content-block">{{conversation.originalContent}}</text>
   </view>
 
   <view class="empty" wx:if="{{!conversation}}">

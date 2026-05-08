@@ -1,13 +1,13 @@
 <view class="container">
   <view class="card price-card" wx:if="{{valuation}}">
-    <view class="price-label">预估可售价格</view>
+    <view class="price-label">预计可售价格</view>
     <view class="price-value text-primary">¥{{valuation.estimatedPrice}}</view>
     <view class="price-desc">综合质量评分 {{valuation.totalScore}} 分</view>
   </view>
 
   <view class="card" wx:if="{{valuation}}">
     <view class="section-title">五维质量评估</view>
-    <view class="dimension" wx:for="{{dimensions}}" wx:key="name">
+    <view class="dimension" wx:for="{{dimensions}}" wx:key="label">
       <view class="dim-header">
         <text class="dim-name">{{item.label}}</text>
         <text class="dim-score">{{item.score}}分</text>
@@ -21,6 +21,12 @@
   <view class="card summary-card" wx:if="{{valuation && valuation.evaluationSummary}}">
     <view class="section-title">AI评价</view>
     <text class="summary">{{valuation.evaluationSummary}}</text>
+  </view>
+
+  <view class="card preview-card" wx:if="{{conversation && conversation.desensitizedContent}}">
+    <view class="section-title">脱敏预览</view>
+    <text class="helper-text">确认出售前，建议先检查脱敏后的展示内容。</text>
+    <text class="content-block">{{conversation.desensitizedContent}}</text>
   </view>
 
   <view class="card action-card" wx:if="{{valuation && valuation.status === 0}}">

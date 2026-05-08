@@ -1,10 +1,21 @@
 <view class="container">
   <view class="search-bar">
-    <input type="text" placeholder="搜索对话数据" value="{{searchKey}}" bindinput="onSearchInput" />
+    <input
+      type="text"
+      placeholder="搜索可购买的数据集"
+      value="{{searchKey}}"
+      bindinput="onSearchInput"
+    />
   </view>
 
   <view class="filter-tabs">
-    <view class="tab {{activeTab===item?'active':''}}" wx:for="{{tabs}}" wx:key="*this" bindtap="switchTab" data-tab="{{item}}">
+    <view
+      class="tab {{activeTab===item?'active':''}}"
+      wx:for="{{tabs}}"
+      wx:key="*this"
+      bindtap="switchTab"
+      data-tab="{{item}}"
+    >
       {{item}}
     </view>
   </view>
@@ -13,20 +24,23 @@
     <view class="data-card" wx:for="{{dataList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
       <view class="card-header">
         <text class="title">{{item.title}}</text>
-        <text class="score">{{item.totalScore}}分</text>
+        <text class="score">{{item.scoreText}}分</text>
       </view>
       <view class="tags">
         <text class="tag">{{item.aiPlatform || '通用'}}</text>
         <text class="tag status-{{item.status}}">{{item.statusDesc}}</text>
       </view>
+      <view class="preview" wx:if="{{item.contentPreview}}">
+        {{item.contentPreview}}
+      </view>
       <view class="card-footer">
-        <text class="price text-primary">¥{{item.estimatedPrice}}</text>
+        <text class="price text-primary">¥{{item.priceText}}</text>
         <text class="count text-muted">{{item.roundCount || 0}}轮对话</text>
       </view>
     </view>
 
     <view class="empty" wx:if="{{dataList.length===0}}">
-      <text>暂无数据，快去上传吧</text>
+      <text>暂无已上架数据</text>
     </view>
   </view>
 </view>

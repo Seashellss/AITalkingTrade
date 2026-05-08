@@ -4,6 +4,7 @@
     "pages/upload/upload",
     "pages/valuation/valuation",
     "pages/profile/profile",
+    "pages/my-uploads/my-uploads",
     "pages/detail/detail"
   ],
   "window": {
@@ -20,7 +21,7 @@
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "发现",
+        "text": "市场",
         "iconPath": "images/home.png",
         "selectedIconPath": "images/home-active.png"
       },

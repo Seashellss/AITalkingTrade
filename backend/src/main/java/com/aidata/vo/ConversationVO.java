@@ -15,6 +15,10 @@ public class ConversationVO {
     private Integer status;
     private String statusDesc;
     private Integer isDesensitized;
+    private Integer roundCount;
+    private String contentPreview;
+    private String originalContent;
+    private String desensitizedContent;
     private LocalDateTime createdAt;
     private List<RoundVO> rounds;
     private ValuationResultVO valuation;

@@ -13,4 +13,7 @@ public interface ConversationRoundMapper extends BaseMapper<ConversationRound> {
 
     @Select("SELECT * FROM conversation_round WHERE conversation_id = #{conversationId} ORDER BY round_no ASC")
     List<ConversationRound> selectByConversationId(@Param("conversationId") Long conversationId);
+
+    @Select("SELECT COUNT(1) FROM conversation_round WHERE conversation_id = #{conversationId}")
+    Integer countByConversationId(@Param("conversationId") Long conversationId);
 }

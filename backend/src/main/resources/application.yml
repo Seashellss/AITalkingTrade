@@ -32,7 +32,7 @@ wx:
     app-secret: your-app-secret
 
 jwt:
-  secret: ai-data-trade-secret-key-2026
+  secret: ai-data-trade-secret-key-2026-must-be-32chars!
   expiration: 604800000
 
 ai:

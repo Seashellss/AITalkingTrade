@@ -4,6 +4,7 @@ Page({
   data: {
     conversationId: null,
     valuation: null,
+    conversation: null,
     dimensions: [],
     loading: true
   },
@@ -16,12 +17,18 @@ Page({
 
   createValuation(conversationId) {
     wx.showLoading({ title: 'AI评估中...' })
+
     post('/api/valuation/create/' + conversationId).then(res => {
-      wx.hideLoading()
       this.setValuationData(res)
+      return get('/api/conversation/' + conversationId).catch(() => null)
+    }).then(conversation => {
+      if (conversation) {
+        this.setData({ conversation })
+      }
     }).catch(err => {
-      wx.hideLoading()
       console.error(err)
+    }).finally(() => {
+      wx.hideLoading()
       this.setData({ loading: false })
     })
   },
@@ -34,10 +41,10 @@ Page({
       { label: '创新性', score: valuation.innovationScore, color: '#ff4d4f' },
       { label: '完整性', score: valuation.completenessScore, color: '#722ed1' }
     ]
+
     this.setData({
       valuation,
-      dimensions,
-      loading: false
+      dimensions
     })
   },
 
@@ -45,7 +52,7 @@ Page({
     const { conversationId } = this.data
     wx.showModal({
       title: '确认出售',
-      content: '确认后该对话将上架到数据市场，其他用户可购买下载。',
+      content: '确认后这段对话会进入数据市场，其他用户只能看到脱敏后的内容。',
       success: (res) => {
         if (res.confirm) {
           post('/api/valuation/confirm', {
@@ -54,8 +61,10 @@ Page({
           }).then(() => {
             wx.showToast({ title: '已确认出售', icon: 'success' })
             setTimeout(() => {
-              wx.switchTab({ url: '/pages/profile/profile' })
-            }, 1500)
+              wx.redirectTo({
+                url: `/pages/detail/detail?id=${conversationId}&scene=mine`
+              })
+            }, 1000)
           })
         }
       }
@@ -68,10 +77,12 @@ Page({
       conversationId,
       accepted: false
     }).then(() => {
-      wx.showToast({ title: '已拒绝', icon: 'none' })
+      wx.showToast({ title: '已暂不出售', icon: 'none' })
       setTimeout(() => {
-        wx.switchTab({ url: '/pages/profile/profile' })
-      }, 1500)
+        wx.redirectTo({
+          url: `/pages/detail/detail?id=${conversationId}&scene=mine`
+        })
+      }, 1000)
     })
   }
 })

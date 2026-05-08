@@ -23,6 +23,16 @@ public class ConversationController {
         return ResultVO.success(conversationService.uploadConversation(userId, dto));
     }
 
+    @GetMapping("/market")
+    public ResultVO<List<ConversationVO>> marketList() {
+        return ResultVO.success(conversationService.getMarketList());
+    }
+
+    @GetMapping("/market/{id}")
+    public ResultVO<ConversationVO> marketDetail(@PathVariable("id") Long id) {
+        return ResultVO.success(conversationService.getMarketDetail(id));
+    }
+
     @GetMapping("/list")
     public ResultVO<List<ConversationVO>> list(HttpServletRequest request) {
         Long userId = (Long) request.getAttribute("userId");

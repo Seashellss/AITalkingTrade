@@ -16,6 +16,8 @@ public class WebMvcConfig implements WebMvcConfigurer {
         registry.addInterceptor(jwtInterceptor)
                 .addPathPatterns("/api/**")
                 .excludePathPatterns(
+                        "/api/conversation/market",
+                        "/api/conversation/market/**",
                         "/api/user/wx-login",
                         "/api/user/test-login"
                 );

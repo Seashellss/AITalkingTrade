@@ -35,33 +35,35 @@ Page({
   doLogin() {
     wx.login({
       success: (res) => {
-        if (res.code) {
-          wx.getUserProfile({
-            desc: '用于完善用户资料',
-            success: (profileRes) => {
-              post('/api/user/wx-login', {
-                code: res.code,
-                nickname: profileRes.userInfo.nickName,
-                avatarUrl: profileRes.userInfo.avatarUrl
-              }).then(data => {
-                app.setLoginData(data.token, data.user)
-                this.setData({ userInfo: data.user })
-                wx.showToast({ title: '登录成功', icon: 'success' })
-              })
-            },
-            fail: () => {
-              post('/api/user/wx-login', {
-                code: res.code,
-                nickname: '微信用户',
-                avatarUrl: ''
-              }).then(data => {
-                app.setLoginData(data.token, data.user)
-                this.setData({ userInfo: data.user })
-                wx.showToast({ title: '登录成功', icon: 'success' })
-              })
-            }
-          })
+        if (!res.code) {
+          return
         }
+
+        wx.getUserProfile({
+          desc: '用于完善用户资料',
+          success: (profileRes) => {
+            post('/api/user/wx-login', {
+              code: res.code,
+              nickname: profileRes.userInfo.nickName,
+              avatarUrl: profileRes.userInfo.avatarUrl
+            }).then(data => {
+              app.setLoginData(data.token, data.user)
+              this.setData({ userInfo: data.user })
+              wx.showToast({ title: '登录成功', icon: 'success' })
+            })
+          },
+          fail: () => {
+            post('/api/user/wx-login', {
+              code: res.code,
+              nickname: '微信用户',
+              avatarUrl: ''
+            }).then(data => {
+              app.setLoginData(data.token, data.user)
+              this.setData({ userInfo: data.user })
+              wx.showToast({ title: '登录成功', icon: 'success' })
+            })
+          }
+        })
       }
     })
   },
@@ -78,11 +80,11 @@ Page({
   },
 
   goUpload() {
-    wx.switchTab({ url: '/pages/upload/upload' })
+    wx.navigateTo({ url: '/pages/my-uploads/my-uploads' })
   },
 
   goValuations() {
-    wx.showToast({ title: '功能开发中', icon: 'none' })
+    wx.navigateTo({ url: '/pages/my-uploads/my-uploads?filter=valuated' })
   },
 
   goWallet() {
