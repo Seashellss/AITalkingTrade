@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AITalkingTrade | 对话数据交易平台</title>
+    <meta
+      name="description"
+      content="AITalkingTrade 是一个面向 AI 对话资产的交易平台，提供结构化整理、脱敏评分、授权留痕与 JSONL 交付能力。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="sky-glow glow-one"></div>
+    <div class="sky-glow glow-two"></div>
+    <div class="sky-grid"></div>
+
+    <header class="site-header">
+      <button class="brand-lockup" type="button" data-nav-target="home">
+        <span class="eyebrow">AITalkingTrade</span>
+        <span class="brand-title">AI Data Exchange</span>
+      </button>
+
+      <nav class="site-nav" aria-label="主导航">
+        <button class="nav-link is-active" type="button" data-nav="home" data-nav-mode="always">首页</button>
+        <button class="nav-link" type="button" data-nav="auth" data-nav-mode="guest">登录 / 注册</button>
+        <button class="nav-link" type="button" data-nav="market" data-nav-mode="member">市场</button>
+        <button class="nav-link" type="button" data-nav="mine" data-nav-mode="member">工作台</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="logout-button" class="ghost-button" type="button" hidden>退出登录</button>
+        <button id="header-auth-button" class="primary-button" type="button">登录 / 注册</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section id="view-home" class="view-panel is-active" data-view="home">
+        <section class="hero-surface">
+          <div class="hero-rail hero-rail-left" aria-hidden="true"></div>
+          <div class="hero-rail hero-rail-right" aria-hidden="true"></div>
+          <div class="hero-haze haze-a" aria-hidden="true"></div>
+          <div class="hero-haze haze-b" aria-hidden="true"></div>
+          <div class="hero-haze haze-c" aria-hidden="true"></div>
+
+          <div class="hero-shell" data-reveal>
+            <p class="hero-eyebrow">Conversation Data Marketplace</p>
+            <h1>让高价值 AI 对话，进入可授权、可交易的数据市场。</h1>
+            <p class="hero-subcopy">
+              AITalkingTrade 连接对话贡献者、研究团队与模型公司，将原始 AI 协作记录整理为
+              可脱敏、可评分、可授权、可导出的标准样本，用于训练、评测与知识产品交付。
+            </p>
+            <div class="hero-actions">
+              <button id="hero-start-button" class="primary-button" type="button">开始上架</button>
+              <a class="ghost-link" href="#landing-guide">查看使用教程</a>
+            </div>
+          </div>
+
+          <div class="hero-metrics" data-reveal>
+            <article class="hero-metric hero-metric-strong">
+              <span class="metric-label">公开在售</span>
+              <strong id="metric-market-count">--</strong>
+              <p id="metric-market-note">等待市场数据同步</p>
+            </article>
+            <article class="hero-metric">
+              <span class="metric-label">市场均价</span>
+              <strong id="metric-average-price">--</strong>
+              <p>依据当前可见样本动态计算</p>
+            </article>
+            <article class="hero-metric">
+              <span class="metric-label">当前身份</span>
+              <strong id="metric-session-state">访客</strong>
+              <p id="metric-session-note">可浏览公开市场与平台教程</p>
+            </article>
+          </div>
+
+          <div class="hero-proof" data-reveal>
+            <span class="hero-proof-label">覆盖主流对话来源、应用场景与交易角色</span>
+            <div class="source-cloud">
+              <span class="source-pill">编程问答</span>
+              <span class="source-pill">研究检索</span>
+              <span class="source-pill">工作流协作</span>
+              <span class="source-pill">运营脚本</span>
+              <span class="source-pill">客服销售</span>
+              <span class="source-pill">知识问答</span>
+              <span class="source-pill">多模型对比</span>
+              <span class="source-pill">Agent 记录</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="landing-story" class="home-section home-panel" data-reveal>
+          <div class="home-section-head">
+            <div>
+              <p class="section-kicker">Marketplace Model</p>
+              <h2>围绕“上架、授权、交付”构建对话数据交易底座。</h2>
+            </div>
+            <p class="section-copy">
+              平台连接卖方贡献者与买方团队，中间以统一结构、质量评分、脱敏规则与授权状态
+              作为交易标准，让对话数据具备真实流通的基础。
+            </p>
+          </div>
+          <div class="definition-grid">
+            <article class="definition-card">
+              <span class="definition-index">01</span>
+              <h3>卖方上传与定价依据</h3>
+              <p>贡献者提交原始对话后，平台补全字段、生成摘要与估值依据，为后续出售做准备。</p>
+            </article>
+            <article class="definition-card">
+              <span class="definition-index">02</span>
+              <h3>平台清洗与审核</h3>
+              <p>对轮次、角色、敏感信息与质量进行整理，使样本具备可比性、可筛选性与可交付性。</p>
+            </article>
+            <article class="definition-card">
+              <span class="definition-index">03</span>
+              <h3>买方浏览与采购</h3>
+              <p>买方按领域、质量、授权状态与价格区间浏览公开样本，再决定是否进一步采购数据集。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="home-section home-panel ecosystem-panel" data-reveal>
+          <div class="home-section-head centered">
+            <div>
+              <p class="section-kicker">Supply Side</p>
+              <h2>可交易的，不只是平台来源，更是场景化的高价值对话。</h2>
+              <p class="section-copy">
+                真正有价值的供给，来自明确场景、可复用任务和稳定质量，而不是随意拼接的聊天记录。
+              </p>
+            </div>
+          </div>
+          <div class="ecosystem-grid">
+            <article class="ecosystem-card">
+              <span class="ecosystem-mark">Engineering</span>
+              <strong>编程开发</strong>
+              <p>命令行、调试、代码评审与工程问答</p>
+            </article>
+            <article class="ecosystem-card">
+              <span class="ecosystem-mark">Research</span>
+              <strong>研究检索</strong>
+              <p>资料搜集、论文理解与事实核验</p>
+            </article>
+            <article class="ecosystem-card">
+              <span class="ecosystem-mark">Growth</span>
+              <strong>运营增长</strong>
+              <p>内容策划、投放优化与用户洞察</p>
+            </article>
+            <article class="ecosystem-card">
+              <span class="ecosystem-mark">Sales</span>
+              <strong>销售客服</strong>
+              <p>话术优化、异议处理与 SOP 回答</p>
+            </article>
+            <article class="ecosystem-card">
+              <span class="ecosystem-mark">Product</span>
+              <strong>产品设计</strong>
+              <p>需求梳理、PRD 辅助与评审记录</p>
+            </article>
+            <article class="ecosystem-card">
+              <span class="ecosystem-mark">Knowledge</span>
+              <strong>知识助手</strong>
+              <p>内部文档问答、FAQ 与知识萃取</p>
+            </article>
+            <article class="ecosystem-card">
+              <span class="ecosystem-mark">Workflow</span>
+              <strong>多模型协作</strong>
+              <p>跨模型比较、Agent 记录与流程决策</p>
+            </article>
+            <article class="ecosystem-card ecosystem-card-strong">
+              <span class="ecosystem-mark">30+</span>
+              <strong>More Domains</strong>
+              <p>持续扩展更多领域、角色与来源</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="home-section home-panel workflow-panel" data-reveal>
+          <div class="home-section-head centered">
+            <div>
+              <p class="section-kicker">Trading Flow</p>
+              <h2>一条最短交易链路：上传、授权、上架。</h2>
+              <p class="section-copy">先做成可卖的数据，再逐步扩展订单、结算与双边平台能力。</p>
+            </div>
+          </div>
+          <div class="workflow-grid">
+            <article class="workflow-card">
+              <span class="workflow-step">01</span>
+              <h3>上传对话资产</h3>
+              <p>导入文本、截图 OCR 或文件内容，形成原始待处理素材。</p>
+              <span class="workflow-link">收集可售原料</span>
+            </article>
+            <article class="workflow-card workflow-card-featured">
+              <span class="workflow-step">02</span>
+              <h3>清洗并生成估值</h3>
+              <p>自动拆分轮次、脱敏、评分并输出 JSONL-ready 中间结果。</p>
+              <span class="workflow-link">形成可售样本</span>
+            </article>
+            <article class="workflow-card">
+              <span class="workflow-step">03</span>
+              <h3>确认出售并导出</h3>
+              <p>用户决定是否授权出售，同时保留导出记录与交付依据。</p>
+              <span class="workflow-link">准备公开上架</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="home-section home-panel showcase-panel" data-reveal>
+          <div class="home-section-head">
+            <div>
+              <p class="section-kicker">Listing Specimen</p>
+              <h2>市场上展示的，是一份可验证的对话数据资产。</h2>
+            </div>
+            <p class="section-copy">
+              买方需要看到字段结构、领域标签、质量评分与授权状态，而不是一整段原始聊天截图。
+            </p>
+          </div>
+          <div class="showcase-grid">
+            <article class="showcase-ticket">
+              <div class="showcase-badges">
+                <span class="chip chip-soft">Dataset Asset</span>
+                <span class="chip chip-success">Authorized</span>
+              </div>
+              <h3>CLI / Git 故障排查样本</h3>
+              <p class="specimen-copy">
+                适用于代码助手微调、工程问答评测、开发知识库训练与精品数据集打包。
+              </p>
+              <ul class="showcase-list">
+                <li><span>交付格式</span><strong>JSONL</strong></li>
+                <li><span>场景领域</span><strong>Git / CLI</strong></li>
+                <li><span>质量评分</span><strong>0.85</strong></li>
+                <li><span>授权状态</span><strong>允许出售</strong></li>
+              </ul>
+            </article>
+
+            <article class="showcase-preview">
+              <div class="code-window">
+                <div class="code-window-bar">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <pre class="showcase-code"><code>{
+  "conversation_id": "chat_001",
+  "messages": [
+    { "role": "user", "content": "win 怎么在 cmd 里面切盘符" },
+    { "role": "assistant", "content": "直接输入盘符加冒号，例如 D:" },
+    { "role": "user", "content": "为什么设置了秘钥还是让我登录" },
+    { "role": "assistant", "content": "可能是 remote URL 仍然在用 HTTPS" }
+  ],
+  "metadata": {
+    "language": "zh",
+    "domain": "git",
+    "quality_score": 0.85,
+    "authorized_for_sale": true
+  }
+}</code></pre>
+              </div>
+              <div class="showcase-tags">
+                <span>conversation_id</span>
+                <span>messages[]</span>
+                <span>metadata.language</span>
+                <span>metadata.domain</span>
+                <span>metadata.quality_score</span>
+                <span>metadata.authorized_for_sale</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="landing-guide" class="home-section home-panel tutorial-panel" data-reveal>
+          <div class="home-section-head centered">
+            <div>
+              <p class="section-kicker">Tutorial</p>
+              <h2>3 个步骤，开始发布你的第一份对话数据。</h2>
+              <p class="section-copy">
+                先跑通“注册、上传、授权”这条最短路径，再继续扩展数据集上架与交易闭环。
+              </p>
+            </div>
+          </div>
+          <div class="tutorial-grid">
+            <article class="tutorial-card">
+              <span class="tutorial-step">01</span>
+              <h3>创建贡献者账户</h3>
+              <p>注册并登录后，即可进入公开市场和个人工作台，开始管理你的对话资产。</p>
+              <button class="primary-button tutorial-action" type="button" data-auth-focus="register">立即注册</button>
+            </article>
+            <article class="tutorial-card tutorial-card-featured">
+              <span class="tutorial-step">02</span>
+              <h3>上传并查看评分</h3>
+              <p>在工作台上传一段高质量对话，系统会自动生成摘要、评分与导出格式。</p>
+              <button class="primary-button tutorial-action" type="button" data-nav-target="mine">进入工作台</button>
+            </article>
+            <article class="tutorial-card">
+              <span class="tutorial-step">03</span>
+              <h3>导出或授权出售</h3>
+              <p>导出标准 JSONL，或同步记录出售授权，为后续汇总成可售数据集做准备。</p>
+              <button class="primary-button tutorial-action" type="button" data-nav-target="mine">开始导出</button>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section id="view-auth" class="view-panel" data-view="auth">
+        <section class="auth-hero">
+          <article class="auth-intro glass-panel" data-reveal>
+            <p class="section-kicker">Contributor Access</p>
+            <h2>创建贡献者账户，开始上架你的对话数据。</h2>
+            <p class="section-copy">
+              登录后即可上传原始对话、查看评分、管理授权，并进入公开市场浏览可交易样本。
+            </p>
+            <div class="auth-story">
+              <div class="auth-story-item">
+                <strong>登录后能做什么</strong>
+                <p>上传对话、查看估值、确认授权、导出 JSONL，并持续管理自己的可售样本。</p>
+              </div>
+              <div class="auth-story-item">
+                <strong>谁适合进来</strong>
+                <p>独立创作者、研究团队、企业知识负责人，以及正在收集训练数据的产品团队。</p>
+              </div>
+              <div class="auth-story-item">
+                <strong>当前阶段</strong>
+                <p>先跑通高质量样本供给，再逐步扩展买方采购、数据集上架与结算闭环。</p>
+              </div>
+            </div>
+          </article>
+
+          <section class="panel auth-entry" data-reveal>
+            <div class="panel-header compact-header">
+              <div>
+                <p class="section-kicker">Contributor Center</p>
+                <h3>登录 / 注册</h3>
+                <p class="section-copy">注册后默认进入市场，再继续去工作台上传、授权与导出。</p>
+              </div>
+            </div>
+            <div id="auth-panel" class="auth-panel"></div>
+          </section>
+        </section>
+      </section>
+
+      <section id="view-market" class="view-panel" data-view="market">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Marketplace</p>
+            <h2>公开市场</h2>
+            <p class="section-copy">
+              浏览已公开的对话商品、报价区间与采购热度，了解当前可交易的数据供给。
+            </p>
+          </div>
+          <div class="toolbar-group">
+            <label class="search-field">
+              <span class="field-label">搜索商品</span>
+              <input
+                id="market-search"
+                type="search"
+                placeholder="按标题、分类、标签或用途搜索"
+                autocomplete="off"
+              />
+            </label>
+            <button id="refresh-market-button" class="ghost-button" type="button">刷新市场</button>
+          </div>
+        </div>
+
+        <div class="dashboard-band">
+          <article class="dashboard-note glass-card">
+            <p class="section-kicker">Market View</p>
+            <h3>先理解市场，再决定上架什么样的对话。</h3>
+            <p>买方看到的是结构、质量与用途；卖方也能据此反推应该上传什么样的样本。</p>
+          </article>
+        </div>
+
+        <div class="market-layout">
+          <section class="panel panel-tight">
+            <p id="market-meta" class="panel-meta">正在等待市场数据...</p>
+            <div id="market-list" class="market-list"></div>
+          </section>
+
+          <aside id="market-helper" class="helper-stack"></aside>
+        </div>
+      </section>
+
+      <section id="view-mine" class="view-panel" data-view="mine">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Contributor Workspace</p>
+            <h2>贡献者工作台</h2>
+            <p class="section-copy">
+              上传对话、查看估值、确认授权、导出 JSONL 与管理上架准备，都在这里完成。
+            </p>
+          </div>
+        </div>
+
+        <div class="mine-layout">
+          <aside class="mine-side">
+            <section id="upload-panel" class="panel">
+              <div class="panel-header compact-header">
+                <div>
+                  <p class="section-kicker">Conversation Upload</p>
+                  <h3>上传对话资产</h3>
+                </div>
+              </div>
+              <form id="upload-form" class="stack-form">
+                <label class="form-field">
+                  <span class="field-label">标题</span>
+                  <input id="upload-title" type="text" placeholder="例如：SQL 调优对话" />
+                </label>
+                <label class="form-field">
+                  <span class="field-label">AI 平台</span>
+                  <input id="upload-platform" type="text" placeholder="ChatGPT / Claude / DeepSeek" required />
+                </label>
+                <label class="form-field">
+                  <span class="field-label">上传方式</span>
+                  <select id="upload-type">
+                    <option value="1">文本粘贴</option>
+                    <option value="2">截图 OCR</option>
+                    <option value="3">文件导入</option>
+                  </select>
+                </label>
+                <label id="upload-mode-text" class="form-field upload-mode-panel">
+                  <span class="field-label">对话内容</span>
+                  <textarea
+                    id="upload-content"
+                    rows="10"
+                    placeholder="user: win 怎么在 cmd 里面切盘符&#10;assistant: 直接输入盘符加冒号，例如 D:&#10;user: 为什么设置了秘钥还是让我登录&#10;assistant: 可能是因为 remote URL 用的是 HTTPS..."
+                    required
+                  ></textarea>
+                </label>
+                <section id="upload-mode-ocr" class="upload-mode-panel" hidden>
+                  <div class="upload-mode-header">
+                    <strong>截图 OCR</strong>
+                    <p class="microcopy">选择截图后，在下方粘贴你确认过的 OCR 文本。当前版本提交的是 OCR 文本，图片只用于本地核对。</p>
+                  </div>
+                  <label class="form-field">
+                    <span class="field-label">选择截图</span>
+                    <input id="upload-image-file" type="file" accept="image/*" />
+                  </label>
+                  <div id="upload-image-meta" class="upload-file-meta is-empty">
+                    还没有选择图片。支持先选图预览，再补充 OCR 文本。
+                  </div>
+                  <div id="upload-image-preview-frame" class="upload-preview-frame" hidden>
+                    <img id="upload-image-preview" class="upload-image-preview" alt="上传截图预览" />
+                  </div>
+                  <label class="form-field">
+                    <span class="field-label">OCR 文本</span>
+                    <textarea
+                      id="upload-ocr-content"
+                      rows="8"
+                      placeholder="把截图识别出来的对话文本粘贴到这里，再交给后端做 user/assistant 规范化解析"
+                    ></textarea>
+                  </label>
+                </section>
+                <section id="upload-mode-file" class="upload-mode-panel" hidden>
+                  <div class="upload-mode-header">
+                    <strong>文件导入</strong>
+                    <p class="microcopy">支持 `.jsonl / .json / .txt / .md / .log / .csv`。前端会先读取文本内容，你可以核对后再提交。</p>
+                  </div>
+                  <label class="form-field">
+                    <span class="field-label">选择文件</span>
+                    <input
+                      id="upload-document-file"
+                      type="file"
+                      accept=".jsonl,.json,.txt,.md,.log,.csv,text/plain,application/json"
+                    />
+                  </label>
+                  <div id="upload-document-meta" class="upload-file-meta is-empty">
+                    还没有选择文件。读取成功后，内容会回填到下方的文本框里。
+                  </div>
+                  <label class="form-field">
+                    <span class="field-label">文件内容</span>
+                    <textarea
+                      id="upload-file-content"
+                      rows="10"
+                      placeholder="读取后的文件内容会出现在这里，你也可以继续补充或修正"
+                    ></textarea>
+                  </label>
+                </section>
+                <div id="upload-help" class="field-help">
+                  推荐使用 `user/assistant` 规范格式，也兼容 `用户/AI`、`User/Assistant`、`ChatGPT/Claude/DeepSeek` 等前缀和带 `messages` 数组的 JSON 内容。
+                </div>
+                <div class="upload-sample">
+                  <strong>推荐格式</strong>
+                  <code id="upload-sample-code">user: ...&#10;assistant: ...&#10;user: ...&#10;assistant: ...</code>
+                </div>
+                <button id="upload-submit-button" class="primary-button full-width" type="submit">
+                  上传并生成样本
+                </button>
+              </form>
+            </section>
+
+            <details class="panel dev-panel">
+              <summary class="dev-summary">开发设置</summary>
+              <form id="settings-form" class="stack-form dev-form">
+                <label class="form-field">
+                  <span class="field-label">后端地址</span>
+                  <input
+                    id="api-base-input"
+                    type="url"
+                    placeholder="http://127.0.0.1:8080"
+                    required
+                  />
+                </label>
+                <button class="ghost-button full-width" type="submit">保存并刷新</button>
+              </form>
+              <p class="microcopy">默认连接本机 8080。只有本地联调时才需要修改这里。</p>
+            </details>
+          </aside>
+
+          <section class="panel mine-main">
+            <div class="panel-header">
+              <div>
+                <p class="section-kicker">Asset Board</p>
+                <h3>我的对话资产</h3>
+              </div>
+              <button id="refresh-workspace-button" class="ghost-button" type="button">刷新资产库</button>
+            </div>
+
+            <div class="workspace-toolbar">
+              <p id="selection-summary" class="microcopy">选择要导出的对话，平台会生成标准 JSONL 并记录授权状态。</p>
+              <div class="auth-actions">
+                <button id="select-all-button" class="ghost-button" type="button">全选</button>
+                <button id="clear-selection-button" class="ghost-button" type="button">清空</button>
+                <button id="open-export-button" class="primary-button" type="button">导出 JSONL</button>
+              </div>
+            </div>
+
+            <div id="workspace-summary" class="workspace-summary"></div>
+            <div id="my-conversations" class="my-conversations"></div>
+          </section>
+
+          <section class="panel mine-main">
+            <div class="panel-header">
+              <div>
+                <p class="section-kicker">My Listings</p>
+                <h3>我的商品</h3>
+              </div>
+              <button id="refresh-listings-button" class="ghost-button" type="button">刷新商品</button>
+            </div>
+            <div id="my-listings" class="my-conversations"></div>
+          </section>
+
+          <section class="panel mine-main">
+            <div class="panel-header">
+              <div>
+                <p class="section-kicker">Purchase Intents</p>
+                <h3>采购意向</h3>
+              </div>
+              <button id="refresh-intents-button" class="ghost-button" type="button">刷新意向</button>
+            </div>
+            <div id="my-intents" class="my-conversations"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="detail-dialog" class="detail-dialog">
+      <div class="dialog-shell">
+        <div class="dialog-header">
+          <div>
+            <p id="detail-scene-label" class="section-kicker">Detail</p>
+            <h3 id="detail-title">详情</h3>
+          </div>
+          <button id="close-detail-button" class="ghost-button" type="button">关闭</button>
+        </div>
+        <div id="detail-body" class="detail-body"></div>
+        <div id="detail-actions" class="detail-actions"></div>
+      </div>
+    </dialog>
+
+    <dialog id="export-dialog" class="detail-dialog export-dialog">
+      <div class="dialog-shell">
+        <div class="dialog-header">
+          <div>
+            <p class="section-kicker">Export JSONL</p>
+            <h3>导出并记录出售授权</h3>
+          </div>
+          <button id="close-export-button" class="ghost-button" type="button">关闭</button>
+        </div>
+        <div class="detail-body">
+          <article class="content-block">
+            <h4 class="detail-section-title">本次导出内容</h4>
+            <div id="export-summary" class="export-summary"></div>
+          </article>
+          <form id="export-form" class="stack-form">
+            <label class="choice-card">
+              <input type="radio" name="authorizeForSale" value="false" checked />
+              <div>
+                <strong>仅导出，不授权出售</strong>
+                <p class="microcopy">生成清洗后的 JSONL 文件，但不把这些对话标记为可出售数据。</p>
+              </div>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="authorizeForSale" value="true" />
+              <div>
+                <strong>导出并授权出售</strong>
+                <p class="microcopy">导出后同步记录授权状态，方便后续汇总成可售数据集。</p>
+              </div>
+            </label>
+            <div class="detail-actions">
+              <button id="cancel-export-button" class="ghost-button" type="button">取消</button>
+              <button id="export-submit-button" class="primary-button" type="submit">下载 JSONL</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="publish-dialog" class="detail-dialog">
+      <div class="dialog-shell">
+        <div class="dialog-header">
+          <div>
+            <p class="section-kicker">Listing</p>
+            <h3 id="publish-title-heading">发布新商品</h3>
+          </div>
+          <button id="close-publish-button" class="ghost-button" type="button">关闭</button>
+        </div>
+        <div class="detail-body">
+          <article class="content-block">
+            <h4 class="detail-section-title">发布前检查</h4>
+            <div id="publish-checklist" class="check-list"></div>
+          </article>
+          <form id="publish-form" class="stack-form">
+            <label class="form-field">
+              <span class="field-label">商品标题</span>
+              <input id="publish-title-input" type="text" placeholder="例如：CLI / Git 故障排查对话样本" required />
+            </label>
+            <label class="form-field">
+              <span class="field-label">商品摘要</span>
+              <textarea
+                id="publish-summary-input"
+                rows="4"
+                placeholder="用一句话概括这份对话数据能解决什么问题、适合谁购买。"
+                required
+              ></textarea>
+            </label>
+            <div class="inline-field-grid">
+              <label class="form-field">
+                <span class="field-label">分类</span>
+                <input id="publish-category-input" type="text" placeholder="例如：编程开发 / 研究检索 / 销售客服" />
+              </label>
+              <label class="form-field">
+                <span class="field-label">报价</span>
+                <input id="publish-price-input" type="number" min="0" step="0.01" placeholder="例如：88.00" />
+              </label>
+            </div>
+            <label class="form-field">
+              <span class="field-label">标签</span>
+              <input id="publish-tags-input" type="text" placeholder="用逗号分隔，例如：Git, CLI, Debugging" />
+            </label>
+            <label class="form-field">
+              <span class="field-label">适用场景</span>
+              <textarea
+                id="publish-use-case-input"
+                rows="3"
+                placeholder="例如：适合用作开发助手调优、命令行问答评测、企业知识库样本。"
+              ></textarea>
+            </label>
+            <div class="detail-actions">
+              <button id="cancel-publish-button" class="ghost-button" type="button">取消</button>
+              <button id="publish-submit-button" class="primary-button" type="submit">发布商品</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="intent-dialog" class="detail-dialog">
+      <div class="dialog-shell">
+        <div class="dialog-header">
+          <div>
+            <p class="section-kicker">Purchase Intent</p>
+            <h3>提交采购意向</h3>
+            <p id="intent-listing-title" class="microcopy">未命名商品</p>
+          </div>
+          <button id="close-intent-button" class="ghost-button" type="button">关闭</button>
+        </div>
+        <div class="detail-body">
+          <form id="intent-form" class="stack-form">
+            <div class="inline-field-grid">
+              <label class="form-field">
+                <span class="field-label">姓名</span>
+                <input id="intent-buyer-name" type="text" placeholder="你的姓名" required />
+              </label>
+              <label class="form-field">
+                <span class="field-label">邮箱</span>
+                <input id="intent-buyer-email" type="email" placeholder="you@example.com" required />
+              </label>
+            </div>
+            <label class="form-field">
+              <span class="field-label">机构 / 团队</span>
+              <input id="intent-buyer-org" type="text" placeholder="例如：AI 团队、研究组、公司名称" />
+            </label>
+            <label class="form-field">
+              <span class="field-label">采购用途</span>
+              <input id="intent-use-case" type="text" placeholder="例如：训练评测、企业知识库、客服话术优化" />
+            </label>
+            <label class="form-field">
+              <span class="field-label">补充说明</span>
+              <textarea
+                id="intent-message"
+                rows="4"
+                placeholder="可以补充你需要的交付规模、时间、质量要求，平台会据此进行跟进。"
+              ></textarea>
+            </label>
+            <div class="detail-actions">
+              <button id="cancel-intent-button" class="ghost-button" type="button">取消</button>
+              <button id="intent-submit-button" class="primary-button" type="submit">提交采购意向</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
