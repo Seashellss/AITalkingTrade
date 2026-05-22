@@ -4,8 +4,13 @@
 /backend/*.jar
 /backend/*.war
 /backend/*.ear
+/backend/src/main/resources/application-local.yml
 
 # IDE
+/\.idea/
+*.iml
+/.vscode/
+/out/
 /backend/.idea/
 /backend/*.iml
 /backend/.vscode/
@@ -19,6 +24,11 @@
 
 # Mini Program
 /miniprogram/node_modules/
+/miniprogram/config/local.js
+
+# Web
+/web/.vscode/
+/web/*.log
 
 # OS
 .DS_Store
