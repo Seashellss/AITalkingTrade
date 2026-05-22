@@ -11,9 +11,8 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="sky-glow glow-one"></div>
-    <div class="sky-glow glow-two"></div>
-    <div class="sky-grid"></div>
+    <canvas id="code-rain" class="code-rain" aria-hidden="true"></canvas>
+    <div class="vignette vignette-outer" aria-hidden="true"></div>
 
     <header class="site-header">
       <button class="brand-lockup" type="button" data-nav-target="home">
@@ -37,263 +36,58 @@
     <main class="app-shell">
       <section id="view-home" class="view-panel is-active" data-view="home">
         <section class="hero-surface">
-          <div class="hero-rail hero-rail-left" aria-hidden="true"></div>
-          <div class="hero-rail hero-rail-right" aria-hidden="true"></div>
-          <div class="hero-haze haze-a" aria-hidden="true"></div>
-          <div class="hero-haze haze-b" aria-hidden="true"></div>
-          <div class="hero-haze haze-c" aria-hidden="true"></div>
+          <div class="vignette vignette-center" aria-hidden="true"></div>
 
           <div class="hero-shell" data-reveal>
-            <p class="hero-eyebrow">Conversation Data Marketplace</p>
-            <h1>让高价值 AI 对话，进入可授权、可交易的数据市场。</h1>
-            <p class="hero-subcopy">
-              AITalkingTrade 连接对话贡献者、研究团队与模型公司，将原始 AI 协作记录整理为
-              可脱敏、可评分、可授权、可导出的标准样本，用于训练、评测与知识产品交付。
-            </p>
+            <p class="hero-eyebrow">AITalkingTrade · Conversation Data Marketplace</p>
+            <strong id="metric-market-count" class="hero-counter">0</strong>
+            <p id="metric-market-note" class="hero-counter-label">公开在售对话样本</p>
+
+            <form id="hero-search-form" class="hero-search" autocomplete="off">
+              <input
+                id="hero-search-input"
+                class="hero-search-input"
+                type="search"
+                placeholder="搜索商品标题、分类、领域或用途"
+                autocomplete="off"
+              />
+              <button type="submit" class="hero-search-go" aria-label="进入市场搜索">→</button>
+            </form>
+
             <div class="hero-actions">
-              <button id="hero-start-button" class="primary-button" type="button">开始上架</button>
+              <button id="hero-start-button" class="ghost-button" type="button">开始上架</button>
               <a class="ghost-link" href="#landing-guide">查看使用教程</a>
             </div>
-          </div>
 
-          <div class="hero-metrics" data-reveal>
-            <article class="hero-metric hero-metric-strong">
-              <span class="metric-label">公开在售</span>
-              <strong id="metric-market-count">--</strong>
-              <p id="metric-market-note">等待市场数据同步</p>
-            </article>
-            <article class="hero-metric">
-              <span class="metric-label">市场均价</span>
-              <strong id="metric-average-price">--</strong>
-              <p>依据当前可见样本动态计算</p>
-            </article>
-            <article class="hero-metric">
-              <span class="metric-label">当前身份</span>
-              <strong id="metric-session-state">访客</strong>
-              <p id="metric-session-note">可浏览公开市场与平台教程</p>
-            </article>
-          </div>
-
-          <div class="hero-proof" data-reveal>
-            <span class="hero-proof-label">覆盖主流对话来源、应用场景与交易角色</span>
-            <div class="source-cloud">
-              <span class="source-pill">编程问答</span>
-              <span class="source-pill">研究检索</span>
-              <span class="source-pill">工作流协作</span>
-              <span class="source-pill">运营脚本</span>
-              <span class="source-pill">客服销售</span>
-              <span class="source-pill">知识问答</span>
-              <span class="source-pill">多模型对比</span>
-              <span class="source-pill">Agent 记录</span>
-            </div>
+            <div class="scroll-cue" aria-hidden="true">↓</div>
           </div>
         </section>
 
-        <section id="landing-story" class="home-section home-panel" data-reveal>
-          <div class="home-section-head">
-            <div>
-              <p class="section-kicker">Marketplace Model</p>
-              <h2>围绕“上架、授权、交付”构建对话数据交易底座。</h2>
-            </div>
-            <p class="section-copy">
-              平台连接卖方贡献者与买方团队，中间以统一结构、质量评分、脱敏规则与授权状态
-              作为交易标准，让对话数据具备真实流通的基础。
-            </p>
-          </div>
-          <div class="definition-grid">
-            <article class="definition-card">
-              <span class="definition-index">01</span>
-              <h3>卖方上传与定价依据</h3>
-              <p>贡献者提交原始对话后，平台补全字段、生成摘要与估值依据，为后续出售做准备。</p>
-            </article>
-            <article class="definition-card">
-              <span class="definition-index">02</span>
-              <h3>平台清洗与审核</h3>
-              <p>对轮次、角色、敏感信息与质量进行整理，使样本具备可比性、可筛选性与可交付性。</p>
-            </article>
-            <article class="definition-card">
-              <span class="definition-index">03</span>
-              <h3>买方浏览与采购</h3>
-              <p>买方按领域、质量、授权状态与价格区间浏览公开样本，再决定是否进一步采购数据集。</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="home-section home-panel ecosystem-panel" data-reveal>
-          <div class="home-section-head centered">
-            <div>
-              <p class="section-kicker">Supply Side</p>
-              <h2>可交易的，不只是平台来源，更是场景化的高价值对话。</h2>
-              <p class="section-copy">
-                真正有价值的供给，来自明确场景、可复用任务和稳定质量，而不是随意拼接的聊天记录。
-              </p>
-            </div>
-          </div>
-          <div class="ecosystem-grid">
-            <article class="ecosystem-card">
-              <span class="ecosystem-mark">Engineering</span>
-              <strong>编程开发</strong>
-              <p>命令行、调试、代码评审与工程问答</p>
-            </article>
-            <article class="ecosystem-card">
-              <span class="ecosystem-mark">Research</span>
-              <strong>研究检索</strong>
-              <p>资料搜集、论文理解与事实核验</p>
-            </article>
-            <article class="ecosystem-card">
-              <span class="ecosystem-mark">Growth</span>
-              <strong>运营增长</strong>
-              <p>内容策划、投放优化与用户洞察</p>
-            </article>
-            <article class="ecosystem-card">
-              <span class="ecosystem-mark">Sales</span>
-              <strong>销售客服</strong>
-              <p>话术优化、异议处理与 SOP 回答</p>
-            </article>
-            <article class="ecosystem-card">
-              <span class="ecosystem-mark">Product</span>
-              <strong>产品设计</strong>
-              <p>需求梳理、PRD 辅助与评审记录</p>
-            </article>
-            <article class="ecosystem-card">
-              <span class="ecosystem-mark">Knowledge</span>
-              <strong>知识助手</strong>
-              <p>内部文档问答、FAQ 与知识萃取</p>
-            </article>
-            <article class="ecosystem-card">
-              <span class="ecosystem-mark">Workflow</span>
-              <strong>多模型协作</strong>
-              <p>跨模型比较、Agent 记录与流程决策</p>
-            </article>
-            <article class="ecosystem-card ecosystem-card-strong">
-              <span class="ecosystem-mark">30+</span>
-              <strong>More Domains</strong>
-              <p>持续扩展更多领域、角色与来源</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="home-section home-panel workflow-panel" data-reveal>
-          <div class="home-section-head centered">
-            <div>
-              <p class="section-kicker">Trading Flow</p>
-              <h2>一条最短交易链路：上传、授权、上架。</h2>
-              <p class="section-copy">先做成可卖的数据，再逐步扩展订单、结算与双边平台能力。</p>
-            </div>
-          </div>
-          <div class="workflow-grid">
-            <article class="workflow-card">
-              <span class="workflow-step">01</span>
-              <h3>上传对话资产</h3>
-              <p>导入文本、截图 OCR 或文件内容，形成原始待处理素材。</p>
-              <span class="workflow-link">收集可售原料</span>
-            </article>
-            <article class="workflow-card workflow-card-featured">
-              <span class="workflow-step">02</span>
-              <h3>清洗并生成估值</h3>
-              <p>自动拆分轮次、脱敏、评分并输出 JSONL-ready 中间结果。</p>
-              <span class="workflow-link">形成可售样本</span>
-            </article>
-            <article class="workflow-card">
-              <span class="workflow-step">03</span>
-              <h3>确认出售并导出</h3>
-              <p>用户决定是否授权出售，同时保留导出记录与交付依据。</p>
-              <span class="workflow-link">准备公开上架</span>
-            </article>
-          </div>
-        </section>
-
-        <section class="home-section home-panel showcase-panel" data-reveal>
-          <div class="home-section-head">
-            <div>
-              <p class="section-kicker">Listing Specimen</p>
-              <h2>市场上展示的，是一份可验证的对话数据资产。</h2>
-            </div>
-            <p class="section-copy">
-              买方需要看到字段结构、领域标签、质量评分与授权状态，而不是一整段原始聊天截图。
-            </p>
-          </div>
-          <div class="showcase-grid">
-            <article class="showcase-ticket">
-              <div class="showcase-badges">
-                <span class="chip chip-soft">Dataset Asset</span>
-                <span class="chip chip-success">Authorized</span>
-              </div>
-              <h3>CLI / Git 故障排查样本</h3>
-              <p class="specimen-copy">
-                适用于代码助手微调、工程问答评测、开发知识库训练与精品数据集打包。
-              </p>
-              <ul class="showcase-list">
-                <li><span>交付格式</span><strong>JSONL</strong></li>
-                <li><span>场景领域</span><strong>Git / CLI</strong></li>
-                <li><span>质量评分</span><strong>0.85</strong></li>
-                <li><span>授权状态</span><strong>允许出售</strong></li>
-              </ul>
-            </article>
-
-            <article class="showcase-preview">
-              <div class="code-window">
-                <div class="code-window-bar">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
-                <pre class="showcase-code"><code>{
-  "conversation_id": "chat_001",
-  "messages": [
-    { "role": "user", "content": "win 怎么在 cmd 里面切盘符" },
-    { "role": "assistant", "content": "直接输入盘符加冒号，例如 D:" },
-    { "role": "user", "content": "为什么设置了秘钥还是让我登录" },
-    { "role": "assistant", "content": "可能是 remote URL 仍然在用 HTTPS" }
-  ],
-  "metadata": {
-    "language": "zh",
-    "domain": "git",
-    "quality_score": 0.85,
-    "authorized_for_sale": true
-  }
-}</code></pre>
-              </div>
-              <div class="showcase-tags">
-                <span>conversation_id</span>
-                <span>messages[]</span>
-                <span>metadata.language</span>
-                <span>metadata.domain</span>
-                <span>metadata.quality_score</span>
-                <span>metadata.authorized_for_sale</span>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section id="landing-guide" class="home-section home-panel tutorial-panel" data-reveal>
+        <section id="landing-guide" class="home-section tutorial-panel" data-reveal>
           <div class="home-section-head centered">
             <div>
               <p class="section-kicker">Tutorial</p>
-              <h2>3 个步骤，开始发布你的第一份对话数据。</h2>
-              <p class="section-copy">
-                先跑通“注册、上传、授权”这条最短路径，再继续扩展数据集上架与交易闭环。
-              </p>
+              <h2>3 步开始发布你的第一份对话数据</h2>
             </div>
           </div>
           <div class="tutorial-grid">
             <article class="tutorial-card">
               <span class="tutorial-step">01</span>
               <h3>创建贡献者账户</h3>
-              <p>注册并登录后，即可进入公开市场和个人工作台，开始管理你的对话资产。</p>
-              <button class="primary-button tutorial-action" type="button" data-auth-focus="register">立即注册</button>
+              <p>注册并登录后，进入公开市场与工作台。</p>
+              <button class="ghost-button tutorial-action" type="button" data-auth-focus="register">立即注册</button>
             </article>
-            <article class="tutorial-card tutorial-card-featured">
+            <article class="tutorial-card">
               <span class="tutorial-step">02</span>
               <h3>上传并查看评分</h3>
-              <p>在工作台上传一段高质量对话，系统会自动生成摘要、评分与导出格式。</p>
-              <button class="primary-button tutorial-action" type="button" data-nav-target="mine">进入工作台</button>
+              <p>上传一段高质量对话，系统自动生成摘要、评分。</p>
+              <button class="ghost-button tutorial-action" type="button" data-nav-target="mine">进入工作台</button>
             </article>
             <article class="tutorial-card">
               <span class="tutorial-step">03</span>
               <h3>导出或授权出售</h3>
-              <p>导出标准 JSONL，或同步记录出售授权，为后续汇总成可售数据集做准备。</p>
-              <button class="primary-button tutorial-action" type="button" data-nav-target="mine">开始导出</button>
+              <p>导出 JSONL，或记录授权出售汇总成可售数据集。</p>
+              <button class="ghost-button tutorial-action" type="button" data-nav-target="mine">开始导出</button>
             </article>
           </div>
         </section>

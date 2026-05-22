@@ -180,6 +180,8 @@ function init() {
   updateHeaderAuthButton();
   syncUploadAccess();
   initRevealMotion();
+  initCodeRain();
+  initHeroSearch();
   loadInitialData();
 }
 
@@ -1705,24 +1707,39 @@ function buildDetailActions(detail, valuation, isMine) {
 }
 
 function updateMarketMetrics() {
-  elements.metricMarketCount.textContent = String(state.market.length);
-  elements.metricAveragePrice.textContent = formatMoney(getAveragePrice(state.market));
-  elements.metricMarketNote.textContent = state.market.length
-    ? `覆盖 ${new Set(state.market.map((item) => item.category || "未分类")).size} 个交易分类`
-    : "当前还没有公开商品";
+  if (elements.metricMarketCount) {
+    elements.metricMarketCount.textContent = formatCounter(state.market.length);
+  }
+  if (elements.metricAveragePrice) {
+    elements.metricAveragePrice.textContent = formatMoney(getAveragePrice(state.market));
+  }
+  if (elements.metricMarketNote) {
+    elements.metricMarketNote.textContent = state.market.length
+      ? `覆盖 ${new Set(state.market.map((item) => item.category || "未分类")).size} 个交易分类的公开样本`
+      : "公开市场尚无在售样本";
+  }
 }
 
 function syncSessionMetrics() {
   if (!state.user || !state.token) {
-    elements.metricSessionState.textContent = "游客";
-    elements.metricSessionNote.textContent = "可浏览公开市场与平台教程";
+    if (elements.metricSessionState) elements.metricSessionState.textContent = "游客";
+    if (elements.metricSessionNote) elements.metricSessionNote.textContent = "可浏览公开市场与平台教程";
     return;
   }
 
-  elements.metricSessionState.textContent = state.user.nickname || state.user.account || "已登录";
-  elements.metricSessionNote.textContent = state.user.account
-    ? `账号 ${state.user.account} · 已连接贡献者账户`
-    : `已连接贡献者账户，当前共有 ${Number(state.user.totalUploads || 0)} 条上传记录`;
+  if (elements.metricSessionState) {
+    elements.metricSessionState.textContent = state.user.nickname || state.user.account || "已登录";
+  }
+  if (elements.metricSessionNote) {
+    elements.metricSessionNote.textContent = state.user.account
+      ? `账号 ${state.user.account} · 已连接贡献者账户`
+      : `已连接贡献者账户，当前共有 ${Number(state.user.totalUploads || 0)} 条上传记录`;
+  }
+}
+
+function formatCounter(n) {
+  const value = Number(n) || 0;
+  return value.toLocaleString("en-US");
 }
 
 function updateConversationSelection(conversationId, checked) {
@@ -2423,5 +2440,127 @@ function initRevealMotion() {
   revealTargets.forEach((target, index) => {
     target.style.setProperty("--reveal-delay", `${Math.min(index * 70, 280)}ms`);
     observer.observe(target);
+  });
+}
+
+function initCodeRain() {
+  const canvas = document.getElementById("code-rain");
+  if (!canvas) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ctx = canvas.getContext("2d");
+
+  const charset = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ{}[]()<>/\\|:;.,+-*=&#@$".split("");
+  const fontSize = 13;
+  const lineHeight = 18;
+  const charWidth = 10;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let cols = 0;
+  let rows = 0;
+  let grid = [];
+  let opacityGrid = [];
+
+  function pickChar() {
+    return charset[(Math.random() * charset.length) | 0];
+  }
+
+  function pickOpacity() {
+    const r = Math.random();
+    if (r < 0.018) return 0.55;
+    if (r < 0.07) return 0.22;
+    return 0.08;
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    canvas.style.width = w + "px";
+    canvas.style.height = h + "px";
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.scale(dpr, dpr);
+    cols = Math.ceil(w / charWidth) + 1;
+    rows = Math.ceil(h / lineHeight) + 1;
+    grid = new Array(cols * rows);
+    opacityGrid = new Array(cols * rows);
+    for (let i = 0; i < grid.length; i++) {
+      grid[i] = pickChar();
+      opacityGrid[i] = pickOpacity();
+    }
+    paintAll();
+  }
+
+  function paintAll() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, w, h);
+    ctx.font = `${fontSize}px "IBM Plex Mono", "JetBrains Mono", "Cascadia Code", "Consolas", monospace`;
+    ctx.textBaseline = "top";
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const idx = r * cols + c;
+        ctx.fillStyle = `rgba(255,255,255,${opacityGrid[idx]})`;
+        ctx.fillText(grid[idx], c * charWidth, r * lineHeight);
+      }
+    }
+  }
+
+  function tick() {
+    const total = cols * rows;
+    if (!total) {
+      requestAnimationFrame(tick);
+      return;
+    }
+    const glitches = Math.max(12, Math.floor(total * 0.006));
+    for (let i = 0; i < glitches; i++) {
+      const idx = (Math.random() * total) | 0;
+      const c = idx % cols;
+      const r = (idx / cols) | 0;
+      const x = c * charWidth;
+      const y = r * lineHeight;
+
+      ctx.fillStyle = "#000";
+      ctx.fillRect(x, y, charWidth + 1, lineHeight);
+
+      const ch = pickChar();
+      const op = pickOpacity();
+      grid[idx] = ch;
+      opacityGrid[idx] = op;
+      ctx.fillStyle = `rgba(255,255,255,${op})`;
+      ctx.font = `${fontSize}px "IBM Plex Mono", "JetBrains Mono", "Cascadia Code", "Consolas", monospace`;
+      ctx.textBaseline = "top";
+      ctx.fillText(ch, x, y);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  resize();
+  window.addEventListener("resize", () => {
+    clearTimeout(resize._timer);
+    resize._timer = setTimeout(resize, 120);
+  });
+
+  if (!reduceMotion) {
+    requestAnimationFrame(tick);
+  }
+}
+
+function initHeroSearch() {
+  const form = document.getElementById("hero-search-form");
+  const input = document.getElementById("hero-search-input");
+  if (!form || !input) return;
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const keyword = input.value.trim();
+    setView("market");
+    if (elements.marketSearch) {
+      elements.marketSearch.value = keyword;
+      applyMarketFilter();
+      elements.marketSearch.focus();
+    }
   });
 }
