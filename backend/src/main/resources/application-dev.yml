@@ -21,3 +21,10 @@ ai:
     api-key: ${AI_VALUATION_API_KEY:your-deepseek-api-key}
     api-url: ${AI_VALUATION_API_URL:https://api.deepseek.com/chat/completions}
     model: ${AI_VALUATION_MODEL:deepseek-chat}
+
+payment:
+  default-provider: ${PAYMENT_DEFAULT_PROVIDER:mock}
+  providers:
+    mock:
+      enabled: true
+      auto-pay: true

@@ -21,3 +21,17 @@ mybatis-plus:
 
 jwt:
   expiration: ${JWT_EXPIRATION:604800000}
+
+trade:
+  platform-fee-rate: ${TRADE_PLATFORM_FEE_RATE:0.10}
+  order-expire-minutes: ${TRADE_ORDER_EXPIRE_MINUTES:30}
+  download-limit-per-order: ${TRADE_DOWNLOAD_LIMIT:5}
+  default-currency: ${TRADE_DEFAULT_CURRENCY:CNY}
+
+payment:
+  default-provider: ${PAYMENT_DEFAULT_PROVIDER:mock}
+  notify-base-url: ${PAYMENT_NOTIFY_BASE_URL:}
+  providers:
+    mock:
+      enabled: ${PAYMENT_MOCK_ENABLED:true}
+      auto-pay: ${PAYMENT_MOCK_AUTO_PAY:true}
