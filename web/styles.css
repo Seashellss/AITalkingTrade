@@ -97,6 +97,18 @@ pre,
   pointer-events: none;
   z-index: 0;
   opacity: 0.9;
+  transition: opacity 320ms ease;
+}
+
+/* Char rain + vignette only on landing — keep workspace clean */
+body:not([data-view="home"]) .code-rain,
+body:not([data-view="home"]) .vignette-outer {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body:not([data-view="home"]) .code-rain {
+  visibility: hidden;
 }
 
 .vignette {

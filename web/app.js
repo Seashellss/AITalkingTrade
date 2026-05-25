@@ -409,6 +409,7 @@ function setView(view, options = {}) {
   const { syncHash = true, replaceHistory = false } = options;
 
   state.currentView = resolvedView;
+  document.body.dataset.view = resolvedView;
 
   elements.viewPanels.forEach((panel) => {
     panel.classList.toggle("is-active", panel.dataset.view === resolvedView);
@@ -2509,6 +2510,10 @@ function initCodeRain() {
   }
 
   function tick() {
+    if (document.body.dataset.view && document.body.dataset.view !== "home") {
+      setTimeout(tick, 800);
+      return;
+    }
     const total = cols * rows;
     if (!total) {
       requestAnimationFrame(tick);
