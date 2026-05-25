@@ -27,6 +27,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
                         "/api/listing/market",
                         "/api/listing/market/**",
                         "/api/listing/intent",
+                        "/api/payment/callback/**",
                         "/api/user/register",
                         "/api/user/login",
                         "/api/user/wx-login",
