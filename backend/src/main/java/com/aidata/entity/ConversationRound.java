@@ -8,7 +8,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 @Data
-@TableName("conversation_round")
+@TableName("t_conversation_round")
 public class ConversationRound {
 
     @TableId(type = IdType.AUTO)

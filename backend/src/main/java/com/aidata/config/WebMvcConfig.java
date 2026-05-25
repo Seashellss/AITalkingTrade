@@ -9,15 +9,26 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class WebMvcConfig implements WebMvcConfigurer {
 
     @Autowired
+    private ApiAccessInterceptor apiAccessInterceptor;
+
+    @Autowired
     private JwtInterceptor jwtInterceptor;
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(apiAccessInterceptor)
+                .addPathPatterns("/api/**");
+
         registry.addInterceptor(jwtInterceptor)
                 .addPathPatterns("/api/**")
                 .excludePathPatterns(
                         "/api/conversation/market",
                         "/api/conversation/market/**",
+                        "/api/listing/market",
+                        "/api/listing/market/**",
+                        "/api/listing/intent",
+                        "/api/user/register",
+                        "/api/user/login",
                         "/api/user/wx-login",
                         "/api/user/test-login"
                 );

@@ -1,0 +1,23 @@
+app:
+  mock-mode: ${APP_MOCK_MODE:false}
+
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+wx:
+  miniapp:
+    app-id: ${WX_APP_ID}
+    app-secret: ${WX_APP_SECRET}
+
+jwt:
+  secret: ${JWT_SECRET}
+
+ai:
+  valuation:
+    api-key: ${AI_VALUATION_API_KEY}
+    api-url: ${AI_VALUATION_API_URL:https://api.deepseek.com/chat/completions}
+    model: ${AI_VALUATION_MODEL:deepseek-chat}

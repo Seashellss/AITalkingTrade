@@ -9,7 +9,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 @Data
-@TableName("conversation")
+@TableName("t_conversation")
 public class Conversation {
 
     @TableId(type = IdType.AUTO)
@@ -22,6 +22,9 @@ public class Conversation {
     private String desensitizedContent;
     private Integer status;
     private Integer isDesensitized;
+    private Integer authorizedForSale;
+    private LocalDateTime authorizedAt;
+    private LocalDateTime lastExportedAt;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     @TableLogic

@@ -11,6 +11,6 @@ import java.util.List;
 @Mapper
 public interface ConversationMapper extends BaseMapper<Conversation> {
 
-    @Select("SELECT * FROM conversation WHERE user_id = #{userId} AND deleted = 0 ORDER BY created_at DESC")
+    @Select("SELECT * FROM t_conversation WHERE user_id = #{userId} AND deleted = 0 ORDER BY created_at DESC")
     List<Conversation> selectByUserId(@Param("userId") Long userId);
 }

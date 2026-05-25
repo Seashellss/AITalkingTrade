@@ -1,18 +1,26 @@
 package com.aidata.config;
 
+import com.aidata.exception.BusinessException;
 import com.aidata.vo.ResultVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(RuntimeException.class)
-    public ResultVO<Void> handleRuntimeException(RuntimeException e) {
-        log.error("Runtime exception: {}", e.getMessage(), e);
+    @ExceptionHandler(BusinessException.class)
+    public ResultVO<Void> handleBusinessException(BusinessException e) {
+        log.warn("Business exception: {}", e.getMessage());
         return ResultVO.error(e.getMessage());
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResultVO<Void> handleNoResourceFoundException(NoResourceFoundException e) {
+        log.warn("Resource not found: {}", e.getResourcePath());
+        return ResultVO.error(404, "资源不存在");
     }
 
     @ExceptionHandler(Exception.class)

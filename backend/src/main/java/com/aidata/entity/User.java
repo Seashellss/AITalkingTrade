@@ -9,12 +9,14 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
-@TableName("user")
+@TableName("t_user")
 public class User {
     @TableId(type = IdType.AUTO)
     private Long id;
     private String openid;
     private String unionid;
+    private String account;
+    private String passwordHash;
     private String nickname;
     private String avatarUrl;
     private String phone;
@@ -23,6 +25,7 @@ public class User {
     private Integer totalUploads;
     private Integer totalSales;
     private Integer status;
+    private LocalDateTime lastLoginAt;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     @TableLogic

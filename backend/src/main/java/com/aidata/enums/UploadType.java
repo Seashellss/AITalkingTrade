@@ -2,7 +2,7 @@ package com.aidata.enums;
 
 public enum UploadType {
     TEXT(1, "文本粘贴"),
-    OCR(2, "截图OCR"),
+    OCR(2, "截图 OCR"),
     FILE(3, "文件导入");
 
     private final Integer code;
@@ -19,5 +19,16 @@ public enum UploadType {
 
     public String getDesc() {
         return desc;
+    }
+
+    public static UploadType fromCode(Integer code) {
+        if (code != null) {
+            for (UploadType type : values()) {
+                if (type.code.equals(code)) {
+                    return type;
+                }
+            }
+        }
+        return TEXT;
     }
 }

@@ -15,6 +15,9 @@ public class ConversationVO {
     private Integer status;
     private String statusDesc;
     private Integer isDesensitized;
+    private Integer authorizedForSale;
+    private LocalDateTime authorizedAt;
+    private LocalDateTime lastExportedAt;
     private Integer roundCount;
     private String contentPreview;
     private String originalContent;

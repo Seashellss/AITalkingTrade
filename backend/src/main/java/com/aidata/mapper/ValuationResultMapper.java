@@ -11,12 +11,12 @@ import java.util.List;
 @Mapper
 public interface ValuationResultMapper extends BaseMapper<ValuationResult> {
 
-    @Select("SELECT * FROM valuation_result WHERE conversation_id = #{conversationId}")
+    @Select("SELECT * FROM t_valuation_result WHERE conversation_id = #{conversationId}")
     ValuationResult selectByConversationId(@Param("conversationId") Long conversationId);
 
     @Select({
             "<script>",
-            "SELECT * FROM valuation_result",
+            "SELECT * FROM t_valuation_result",
             "WHERE conversation_id IN",
             "<foreach collection='conversationIds' item='conversationId' open='(' separator=',' close=')'>",
             "#{conversationId}",

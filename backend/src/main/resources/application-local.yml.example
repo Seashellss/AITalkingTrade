@@ -1,0 +1,22 @@
+# Optional local overrides.
+# Rename this file to application-local.yml when you need machine-specific settings
+# and run with profiles dev,local.
+
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/aidatatrade?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+
+app:
+  mock-mode: true
+
+jwt:
+  secret: ai-data-trade-secret-key-2026-must-be-32chars!
+
+ai:
+  valuation:
+    api-key: your-deepseek-api-key

@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
-@TableName("valuation_result")
+@TableName("t_valuation_result")
 public class ValuationResult {
 
     @TableId(type = IdType.AUTO)

@@ -1,0 +1,23 @@
+app:
+  mock-mode: ${APP_MOCK_MODE:true}
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/aidatatrade?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+wx:
+  miniapp:
+    app-id: ${WX_APP_ID:your-app-id}
+    app-secret: ${WX_APP_SECRET:your-app-secret}
+
+jwt:
+  secret: ${JWT_SECRET:ai-data-trade-secret-key-2026-must-be-32chars!}
+
+ai:
+  valuation:
+    api-key: ${AI_VALUATION_API_KEY:your-deepseek-api-key}
+    api-url: ${AI_VALUATION_API_URL:https://api.deepseek.com/chat/completions}
+    model: ${AI_VALUATION_MODEL:deepseek-chat}

@@ -1,24 +1,17 @@
 server:
-  port: 8080
-
-app:
-  mock-mode: true
+  port: ${SERVER_PORT:8080}
 
 spring:
   application:
     name: ai-data-trade
-  datasource:
-    url: jdbc:mysql://localhost:3306/aidatatrade?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
-    username: root
-    password: root
-    driver-class-name: com.mysql.cj.jdbc.Driver
+  profiles:
+    default: dev
 
 mybatis-plus:
   mapper-locations: classpath:/mapper/**/*.xml
   type-aliases-package: com.aidata.entity
   configuration:
     map-underscore-to-camel-case: true
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
   global-config:
     db-config:
       id-type: auto
@@ -26,17 +19,5 @@ mybatis-plus:
       logic-delete-value: 1
       logic-not-delete-value: 0
 
-wx:
-  miniapp:
-    app-id: your-app-id
-    app-secret: your-app-secret
-
 jwt:
-  secret: ai-data-trade-secret-key-2026-must-be-32chars!
-  expiration: 604800000
-
-ai:
-  valuation:
-    api-key: your-deepseek-api-key
-    api-url: https://api.deepseek.com/chat/completions
-    model: deepseek-chat
+  expiration: ${JWT_EXPIRATION:604800000}
