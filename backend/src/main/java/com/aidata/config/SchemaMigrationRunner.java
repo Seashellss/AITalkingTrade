@@ -71,6 +71,80 @@ public class SchemaMigrationRunner implements ApplicationRunner {
                         ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Buyer purchase intents'"
         );
 
+        ensureTable(
+                "t_order",
+                "CREATE TABLE IF NOT EXISTS `t_order` (" +
+                        "`id` BIGINT NOT NULL AUTO_INCREMENT," +
+                        "`buyer_user_id` BIGINT NOT NULL," +
+                        "`status` TINYINT NOT NULL DEFAULT '0'," +
+                        "`total_amount` DECIMAL(10,2) NOT NULL DEFAULT '0.00'," +
+                        "`currency` VARCHAR(8) NOT NULL DEFAULT 'CNY'," +
+                        "`payment_provider` VARCHAR(32) DEFAULT NULL," +
+                        "`payment_no` VARCHAR(96) DEFAULT NULL," +
+                        "`paid_at` DATETIME DEFAULT NULL," +
+                        "`expires_at` DATETIME DEFAULT NULL," +
+                        "`created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP," +
+                        "`updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP," +
+                        "`deleted` TINYINT NOT NULL DEFAULT '0'," +
+                        "PRIMARY KEY (`id`)," +
+                        "UNIQUE KEY `uk_payment_no` (`payment_no`)," +
+                        "KEY `idx_buyer_user_id` (`buyer_user_id`)," +
+                        "KEY `idx_status` (`status`)," +
+                        "KEY `idx_expires_at` (`expires_at`)" +
+                        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Marketplace order'"
+        );
+        ensureTable(
+                "t_order_item",
+                "CREATE TABLE IF NOT EXISTS `t_order_item` (" +
+                        "`id` BIGINT NOT NULL AUTO_INCREMENT," +
+                        "`order_id` BIGINT NOT NULL," +
+                        "`listing_id` BIGINT NOT NULL," +
+                        "`conversation_id` BIGINT NOT NULL," +
+                        "`seller_user_id` BIGINT NOT NULL," +
+                        "`title_snapshot` VARCHAR(160) DEFAULT NULL," +
+                        "`unit_price` DECIMAL(10,2) NOT NULL DEFAULT '0.00'," +
+                        "`platform_fee` DECIMAL(10,2) NOT NULL DEFAULT '0.00'," +
+                        "`seller_amount` DECIMAL(10,2) NOT NULL DEFAULT '0.00'," +
+                        "`created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP," +
+                        "PRIMARY KEY (`id`)," +
+                        "KEY `idx_order_id` (`order_id`)," +
+                        "KEY `idx_seller_user_id` (`seller_user_id`)," +
+                        "KEY `idx_listing_id` (`listing_id`)" +
+                        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Line item snapshot for an order'"
+        );
+        ensureTable(
+                "t_wallet_transaction",
+                "CREATE TABLE IF NOT EXISTS `t_wallet_transaction` (" +
+                        "`id` BIGINT NOT NULL AUTO_INCREMENT," +
+                        "`user_id` BIGINT NOT NULL," +
+                        "`type` TINYINT NOT NULL," +
+                        "`amount` DECIMAL(10,2) NOT NULL," +
+                        "`balance_after` DECIMAL(10,2) NOT NULL DEFAULT '0.00'," +
+                        "`related_order_id` BIGINT DEFAULT NULL," +
+                        "`related_listing_id` BIGINT DEFAULT NULL," +
+                        "`memo` VARCHAR(255) DEFAULT NULL," +
+                        "`created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP," +
+                        "PRIMARY KEY (`id`)," +
+                        "KEY `idx_user_id` (`user_id`)," +
+                        "KEY `idx_related_order_id` (`related_order_id`)," +
+                        "KEY `idx_type` (`type`)" +
+                        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Wallet ledger'"
+        );
+        ensureTable(
+                "t_order_download",
+                "CREATE TABLE IF NOT EXISTS `t_order_download` (" +
+                        "`id` BIGINT NOT NULL AUTO_INCREMENT," +
+                        "`order_id` BIGINT NOT NULL," +
+                        "`buyer_user_id` BIGINT NOT NULL," +
+                        "`downloaded_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP," +
+                        "`ip` VARCHAR(64) DEFAULT NULL," +
+                        "`user_agent` VARCHAR(255) DEFAULT NULL," +
+                        "PRIMARY KEY (`id`)," +
+                        "KEY `idx_order_id` (`order_id`)," +
+                        "KEY `idx_buyer_user_id` (`buyer_user_id`)" +
+                        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Order download audit'"
+        );
+
         ensureColumn(
                 "t_conversation",
                 "authorized_for_sale",

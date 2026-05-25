@@ -124,3 +124,68 @@ CREATE TABLE IF NOT EXISTS `t_purchase_intent` (
     KEY `idx_seller_user_id` (`seller_user_id`),
     KEY `idx_status` (`status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Buyer purchase intent';
+
+CREATE TABLE IF NOT EXISTS `t_order` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT 'Primary key',
+    `buyer_user_id` BIGINT NOT NULL COMMENT 'Buyer user id',
+    `status` TINYINT NOT NULL DEFAULT '0' COMMENT '0-pending_payment 1-paid 2-cancelled 3-refunded 4-payment_failed',
+    `total_amount` DECIMAL(10,2) NOT NULL DEFAULT '0.00' COMMENT 'Total amount in currency',
+    `currency` VARCHAR(8) NOT NULL DEFAULT 'CNY' COMMENT 'ISO 4217 currency code',
+    `payment_provider` VARCHAR(32) DEFAULT NULL COMMENT 'mock/wechat/stripe',
+    `payment_no` VARCHAR(96) DEFAULT NULL COMMENT 'Provider order number, idempotency key',
+    `paid_at` DATETIME DEFAULT NULL COMMENT 'Time when payment confirmed',
+    `expires_at` DATETIME DEFAULT NULL COMMENT 'Time after which an unpaid order is auto-cancelled',
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Created time',
+    `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT 'Updated time',
+    `deleted` TINYINT NOT NULL DEFAULT '0' COMMENT 'Logical delete',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_payment_no` (`payment_no`),
+    KEY `idx_buyer_user_id` (`buyer_user_id`),
+    KEY `idx_status` (`status`),
+    KEY `idx_expires_at` (`expires_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Marketplace order';
+
+CREATE TABLE IF NOT EXISTS `t_order_item` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT 'Primary key',
+    `order_id` BIGINT NOT NULL COMMENT 'Order id',
+    `listing_id` BIGINT NOT NULL COMMENT 'Listing id at purchase time',
+    `conversation_id` BIGINT NOT NULL COMMENT 'Underlying conversation id',
+    `seller_user_id` BIGINT NOT NULL COMMENT 'Seller user id',
+    `title_snapshot` VARCHAR(160) DEFAULT NULL COMMENT 'Listing title at purchase time',
+    `unit_price` DECIMAL(10,2) NOT NULL DEFAULT '0.00' COMMENT 'Listing ask_price at purchase time',
+    `platform_fee` DECIMAL(10,2) NOT NULL DEFAULT '0.00' COMMENT 'Platform commission',
+    `seller_amount` DECIMAL(10,2) NOT NULL DEFAULT '0.00' COMMENT 'Amount credited to seller',
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Created time',
+    PRIMARY KEY (`id`),
+    KEY `idx_order_id` (`order_id`),
+    KEY `idx_seller_user_id` (`seller_user_id`),
+    KEY `idx_listing_id` (`listing_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Line item snapshot for an order';
+
+CREATE TABLE IF NOT EXISTS `t_wallet_transaction` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT 'Primary key',
+    `user_id` BIGINT NOT NULL COMMENT 'Owner user id (0 reserved for platform account)',
+    `type` TINYINT NOT NULL COMMENT '1-sale_income 2-platform_fee 3-withdrawal 4-refund 5-manual_adjust',
+    `amount` DECIMAL(10,2) NOT NULL COMMENT 'Signed amount, positive=credit, negative=debit',
+    `balance_after` DECIMAL(10,2) NOT NULL DEFAULT '0.00' COMMENT 'User wallet balance after this transaction',
+    `related_order_id` BIGINT DEFAULT NULL COMMENT 'Related order id',
+    `related_listing_id` BIGINT DEFAULT NULL COMMENT 'Related listing id',
+    `memo` VARCHAR(255) DEFAULT NULL COMMENT 'Human-readable memo',
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Created time',
+    PRIMARY KEY (`id`),
+    KEY `idx_user_id` (`user_id`),
+    KEY `idx_related_order_id` (`related_order_id`),
+    KEY `idx_type` (`type`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Wallet ledger';
+
+CREATE TABLE IF NOT EXISTS `t_order_download` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT 'Primary key',
+    `order_id` BIGINT NOT NULL COMMENT 'Order id',
+    `buyer_user_id` BIGINT NOT NULL COMMENT 'Buyer user id at download time',
+    `downloaded_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Download time',
+    `ip` VARCHAR(64) DEFAULT NULL COMMENT 'Client IP',
+    `user_agent` VARCHAR(255) DEFAULT NULL COMMENT 'Client user agent',
+    PRIMARY KEY (`id`),
+    KEY `idx_order_id` (`order_id`),
+    KEY `idx_buyer_user_id` (`buyer_user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Order download audit';
