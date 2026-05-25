@@ -2466,9 +2466,9 @@ function initCodeRain() {
 
   function pickOpacity() {
     const r = Math.random();
-    if (r < 0.018) return 0.55;
-    if (r < 0.07) return 0.22;
-    return 0.08;
+    if (r < 0.012) return 0.38;
+    if (r < 0.06) return 0.16;
+    return 0.06;
   }
 
   function resize() {
