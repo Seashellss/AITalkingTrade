@@ -1,4 +1,4 @@
-package com.aidata.vo;
+﻿package com.aidata.vo;
 
 import lombok.Data;
 
@@ -18,6 +18,10 @@ public class ConversationVO {
     private Integer authorizedForSale;
     private LocalDateTime authorizedAt;
     private LocalDateTime lastExportedAt;
+    private java.math.BigDecimal qualityScore;
+    private String language;
+    private String domain;
+    private String tags;
     private Integer roundCount;
     private String contentPreview;
     private String originalContent;

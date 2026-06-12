@@ -1,4 +1,4 @@
-package com.aidata.controller;
+﻿package com.aidata.controller;
 
 import com.aidata.dto.ConversationExportDTO;
 import com.aidata.dto.ConversationUploadDTO;
@@ -55,6 +55,17 @@ public class ConversationController {
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename*=UTF-8''" + filename)
                 .contentType(MediaType.parseMediaType("application/x-ndjson;charset=UTF-8"))
                 .body(result.getContent().getBytes(StandardCharsets.UTF_8));
+    }
+
+    @GetMapping("/dataset")
+    public ResultVO<List<ConversationVO>> dataset(
+            @RequestParam(required = false) String domain,
+            @RequestParam(required = false) String language,
+            @RequestParam(required = false) Double minQuality,
+            @RequestParam(required = false) Boolean authorized,
+            @RequestParam(defaultValue = "100") int limit
+    ) {
+        return ResultVO.success(conversationService.getDatasetList(domain, language, minQuality, authorized, limit));
     }
 
     @GetMapping("/{id}")

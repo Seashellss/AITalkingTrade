@@ -1,6 +1,6 @@
 <view class="container">
   <view class="user-header">
-    <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill" />
+    <image class="avatar" src="{{userInfo.avatarUrl || '/images/user.png'}}" mode="aspectFill" />
     <view class="user-info" wx:if="{{userInfo}}">
       <text class="nickname">{{userInfo.nickname}}</text>
       <text class="user-id text-muted">ID: {{userInfo.id}}</text>

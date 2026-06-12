@@ -1,4 +1,4 @@
-package com.aidata.entity;
+﻿package com.aidata.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
@@ -25,6 +26,10 @@ public class Conversation {
     private Integer authorizedForSale;
     private LocalDateTime authorizedAt;
     private LocalDateTime lastExportedAt;
+    private BigDecimal qualityScore;
+    private String language;
+    private String domain;
+    private String tags;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     @TableLogic

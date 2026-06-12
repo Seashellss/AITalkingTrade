@@ -1,4 +1,4 @@
-const storageKeys = {
+﻿const storageKeys = {
   apiBaseUrl: "ai-data-trade:web:api-base-url",
   token: "ai-data-trade:web:token",
 };

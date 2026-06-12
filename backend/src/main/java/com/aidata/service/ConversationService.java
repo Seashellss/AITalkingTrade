@@ -1,4 +1,4 @@
-package com.aidata.service;
+﻿package com.aidata.service;
 
 import com.aidata.dto.ConversationExportDTO;
 import com.aidata.dto.ConversationUploadDTO;
@@ -20,4 +20,6 @@ public interface ConversationService {
     ConversationVO getMarketDetail(Long conversationId);
 
     ConversationExportResultVO exportConversationsAsJsonl(Long userId, ConversationExportDTO dto);
+
+    List<ConversationVO> getDatasetList(String domain, String language, Double minQuality, Boolean authorized, int limit);
 }

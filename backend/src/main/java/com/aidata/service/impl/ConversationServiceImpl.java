@@ -1,4 +1,4 @@
-package com.aidata.service.impl;
+﻿package com.aidata.service.impl;
 
 import com.aidata.dto.ConversationExportDTO;
 import com.aidata.dto.ConversationUploadDTO;
@@ -33,6 +33,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Arrays;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -44,6 +46,11 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
 
 @Slf4j
 @Service
@@ -112,6 +119,9 @@ public class ConversationServiceImpl implements ConversationService {
         conversation.setIsDesensitized(0);
         conversation.setAuthorizedForSale(0);
         conversationMapper.insert(conversation);
+
+        // Infer and set metadata
+        updateConversationMetadata(conversation, content, title);
 
         List<ConversationRound> rounds = buildRounds(conversation.getId(), parsedRoundDrafts);
         for (ConversationRound round : rounds) {
@@ -758,6 +768,9 @@ public class ConversationServiceImpl implements ConversationService {
             conversationMapper.updateById(conversation);
         }
 
+        // Update quality score after valuation
+        updateQualityScore(conversation, result);
+
         log.info(
                 "Valuation auto-generated during export. userId={}, conversationId={}, totalScore={}",
                 conversation.getUserId(),
@@ -811,5 +824,105 @@ public class ConversationServiceImpl implements ConversationService {
     }
 
     private record ParsedLabel(String role, String content) {
+    }
+
+    // ---- Metadata inference methods ----
+
+    private static final java.util.Map<String, java.util.List<String>> DOMAIN_KEYWORDS = new java.util.LinkedHashMap<>();
+
+    static {
+        DOMAIN_KEYWORDS.put("git", java.util.Arrays.asList("git", "commit", "branch", "merge", "rebase", "ssh", "clone", "push", "pull", "remote"));
+        DOMAIN_KEYWORDS.put("sql", java.util.Arrays.asList("sql", "mysql", "postgres", "select", "insert", "update", "delete", "join"));
+        DOMAIN_KEYWORDS.put("coding", java.util.Arrays.asList("java", "python", "javascript", "typescript", "golang", "rust", "c++", "编程", "代码", "函数", "类", "接口"));
+        DOMAIN_KEYWORDS.put("ai", java.util.Arrays.asList("ai", "模型", "训练", "推理", "prompt", "llm", "神经网络", "深度学习", "机器学习"));
+        DOMAIN_KEYWORDS.put("data", java.util.Arrays.asList("数据", "csv", "json", "excel", "分析", "统计", "可视化", "图表"));
+        DOMAIN_KEYWORDS.put("web", java.util.Arrays.asList("html", "css", "react", "vue", "angular", "前端", "后端", "api", "http", "restful"));
+    }
+
+    private String inferLanguage(String content) {
+        long chineseCount = content.chars().filter(code -> code >= 0x4E00 && code <= 0x9FFF).count();
+        long englishCount = content.chars().filter(code -> (code >= 'a' && code <= 'z') || (code >= 'A' && code <= 'Z')).count();
+        if (chineseCount == 0 && englishCount == 0) {
+            return "unknown";
+        }
+        if (chineseCount > 0 && englishCount > 0) {
+            return chineseCount >= englishCount ? "zh" : "en";
+        }
+        return chineseCount > 0 ? "zh" : "en";
+    }
+
+    private String inferDomain(String content, String title) {
+        String source = (title == null ? "" : title) + "\n" + (content == null ? "" : content);
+        String lowerSource = source.toLowerCase();
+        for (java.util.Map.Entry<String, java.util.List<String>> entry : DOMAIN_KEYWORDS.entrySet()) {
+            for (String keyword : entry.getValue()) {
+                if (lowerSource.contains(keyword.toLowerCase())) {
+                    return entry.getKey();
+                }
+            }
+        }
+        return "general";
+    }
+
+    private String buildTagsJson(String domain, String language, String aiPlatform) {
+        java.util.List<String> tags = new java.util.ArrayList<>();
+        if (domain != null && !"general".equals(domain)) {
+            tags.add(domain);
+        }
+        if (language != null && !"unknown".equals(language)) {
+            tags.add(language.equals("zh") ? "中文" : "English");
+        }
+        if (aiPlatform != null && !aiPlatform.isEmpty()) {
+            tags.add(aiPlatform);
+        }
+        return JSON.toJSONString(tags);
+    }
+
+    private void updateConversationMetadata(Conversation conversation, String content, String title) {
+        String language = inferLanguage(content);
+        String domain = inferDomain(content, title);
+        String tags = buildTagsJson(domain, language, conversation.getAiPlatform());
+        conversation.setLanguage(language);
+        conversation.setDomain(domain);
+        conversation.setTags(tags);
+        conversationMapper.updateById(conversation);
+    }
+
+    private void updateQualityScore(Conversation conversation, ValuationResult valuationResult) {
+        if (valuationResult != null && valuationResult.getTotalScore() != null) {
+            BigDecimal score = BigDecimal.valueOf(valuationResult.getTotalScore())
+                    .divide(BigDecimal.valueOf(100), 2, java.math.RoundingMode.HALF_UP);
+            conversation.setQualityScore(score);
+            conversationMapper.updateById(conversation);
+        }
+    }
+
+    @Override
+    public List<ConversationVO> getDatasetList(String domain, String language, Double minQuality, Boolean authorized, int limit) {
+        LambdaQueryWrapper<Conversation> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Conversation::getStatus, ConversationStatus.ON_SALE.getCode());
+
+        if (domain != null && !domain.isEmpty()) {
+            wrapper.eq(Conversation::getDomain, domain);
+        }
+        if (language != null && !language.isEmpty()) {
+            wrapper.eq(Conversation::getLanguage, language);
+        }
+        if (minQuality != null) {
+            wrapper.ge(Conversation::getQualityScore, BigDecimal.valueOf(minQuality));
+        }
+        if (Boolean.TRUE.equals(authorized)) {
+            wrapper.eq(Conversation::getAuthorizedForSale, 1);
+        }
+
+        wrapper.orderByDesc(Conversation::getQualityScore);
+        wrapper.last("LIMIT " + Math.min(Math.max(limit, 1), 500));
+
+        List<Conversation> conversations = conversationMapper.selectList(wrapper);
+        Map<Long, ValuationResultVO> valuationMap = buildValuationMap(conversations);
+
+        return conversations.stream()
+                .map(c -> convertToSummaryVO(c, valuationMap.get(c.getId()), true))
+                .collect(Collectors.toList());
     }
 }

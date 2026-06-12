@@ -1,0 +1,54 @@
+<view class="container">
+  <view class="card login-card" wx:if="{{needLogin}}">
+    <view class="login-title">登录后可查看你的上传记录</view>
+    <text class="login-desc">这里会汇总你的估值结果、上架状态和脱敏预览。</text>
+    <button class="btn-primary mt-24" bindtap="goLogin">去登录</button>
+  </view>
+
+  <block wx:else>
+    <view class="search-bar">
+      <input
+        type="text"
+        placeholder="搜索你的上传记录"
+        value="{{searchKey}}"
+        bindinput="onSearchInput"
+      />
+    </view>
+
+    <view class="filter-tabs">
+      <view
+        class="tab {{activeTab===item.key?'active':''}}"
+        wx:for="{{tabs}}"
+        wx:key="key"
+        bindtap="switchTab"
+        data-key="{{item.key}}"
+      >
+        {{item.label}}
+      </view>
+    </view>
+
+    <view class="data-list">
+      <view class="data-card" wx:for="{{dataList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="card-header">
+          <text class="title">{{item.title}}</text>
+          <text class="score">{{item.scoreText}}分</text>
+        </view>
+        <view class="tags">
+          <text class="tag">{{item.aiPlatform || '通用'}}</text>
+          <text class="tag status-{{item.status}}">{{item.statusDesc}}</text>
+        </view>
+        <view class="preview" wx:if="{{item.contentPreview}}">
+          {{item.contentPreview}}
+        </view>
+        <view class="card-footer">
+          <text class="price text-primary">¥{{item.priceText}}</text>
+          <text class="count text-muted">{{item.roundCount || 0}}轮对话</text>
+        </view>
+      </view>
+
+      <view class="empty" wx:if="{{dataList.length===0}}">
+        <text>还没有符合条件的上传记录</text>
+      </view>
+    </view>
+  </block>
+</view>

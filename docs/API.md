@@ -1,4 +1,4 @@
-# API 文档
+﻿# API 文档
 
 > 适用版本：`ai-data-trade-backend` 1.0.x
 > 所有业务接口均挂在 `/api` 前缀下，统一返回 `ResultVO` 结构。

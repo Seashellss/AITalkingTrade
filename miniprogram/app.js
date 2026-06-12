@@ -1,8 +1,11 @@
+const envConfig = require('./config/index')
+
 App({
   globalData: {
     userInfo: null,
     token: null,
-    baseUrl: 'http://localhost:8080'
+    currentEnv: envConfig.currentEnv,
+    baseUrl: envConfig.baseUrl
   },
 
   onLaunch() {
